@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bkiqli85l2x1v" path="res://handlers/hp_handler.gd" id="9_kek77"]
 [ext_resource type="Texture2D" uid="uid://caiotkspx3200" path="res://assets/enemies/enemy1.png" id="12_vivmo"]
 [ext_resource type="Texture2D" uid="uid://buwda6pyejc2l" path="res://assets/enemies/enemy2.png" id="12_w48qg"]
+[ext_resource type="AudioStream" uid="uid://sxdtflxnjp1k" path="res://assets/sfx/enemy/wisp.mp3" id="13_yaehf"]
 [ext_resource type="Texture2D" uid="uid://djoxgldgka7nw" path="res://assets/enemies/enemy3.png" id="14_2cqfq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vivmo"]
@@ -92,7 +93,8 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yaehf"]
 size = Vector2(42, 64)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_074og"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cqfq"]
+size = Vector2(42, 32)
 
 [node name="Main" type="Node2D" unique_id=1247904285]
 
@@ -211,6 +213,11 @@ grow_horizontal = 2
 grow_vertical = 2
 show_percentage = false
 
+[node name="Wisp" type="AudioStreamPlayer2D" parent="Handlers/MobSpawner/WispSmall" unique_id=363368554]
+stream = ExtResource("13_yaehf")
+volume_db = -10.0
+attenuation = 2.0
+
 [node name="WispLarge" parent="Handlers/MobSpawner" unique_id=241527232 instance=ExtResource("8_4c57u")]
 visible = false
 sleeping = true
@@ -248,13 +255,18 @@ grow_horizontal = 2
 grow_vertical = 2
 show_percentage = false
 
+[node name="Wisp" type="AudioStreamPlayer2D" parent="Handlers/MobSpawner/WispLarge" unique_id=891392146]
+stream = ExtResource("13_yaehf")
+volume_db = -10.0
+attenuation = 2.0
+
 [node name="Eyeball" parent="Handlers/MobSpawner" unique_id=1736841263 instance=ExtResource("8_4c57u")]
 visible = false
 sleeping = true
 freeze = true
-collision_shape = SubResource("RectangleShape2D_074og")
+collision_shape = SubResource("RectangleShape2D_2cqfq")
 max_hp = 5
-speed = 200.0
+speed = 175.0
 
 [node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/Eyeball" unique_id=179691955]
 clip_children = 2
@@ -330,13 +342,13 @@ horizontal_alignment = 1
 
 [connection signal="casted_spell" from="World/SpellWeaver" to="World/SpellCaster" method="_on_spell_weaver_casted_spell"]
 [connection signal="casted_spell" from="World/SpellWeaver" to="Handlers/StarHandler" method="_on_spell_weaver_casted_spell"]
+[connection signal="spell_cast" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_cast"]
+[connection signal="spell_complete" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_complete"]
 [connection signal="hp_changed" from="World/Player" to="Handlers/HPHandler" method="_on_player_hp_changed"]
 [connection signal="cast_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_cast_spell"]
 [connection signal="cast_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_cast_spell"]
-[connection signal="cast_spell" from="Handlers/StarHandler" to="World/Player" method="_on_star_handler_cast_spell"]
 [connection signal="clear_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_clear_spell"]
 [connection signal="finish_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_finish_spell"]
-[connection signal="finish_spell" from="Handlers/StarHandler" to="World/Player" method="_on_star_handler_finish_spell"]
 [connection signal="identify_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_identify_spell"]
 [connection signal="timeout" from="Handlers/StarHandler/SpellBuffer" to="Handlers/StarHandler" method="star_release"]
 [connection signal="timeout" from="Handlers/AsteroidSpawner/Timer" to="Handlers/AsteroidSpawner" method="_on_asteroid_timer_timeout"]

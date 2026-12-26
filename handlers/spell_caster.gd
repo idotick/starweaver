@@ -1,6 +1,10 @@
 extends Node2D
 
 signal liberate
+signal spell_cast
+signal spell_complete
+
+@export var cancer_casting : Curve
 
 @onready var world : Node2D = get_tree().current_scene.get_node('World')
 @onready var player : CharacterBody2D = world.get_node('Player')
@@ -10,6 +14,8 @@ signal liberate
 
 func _on_spell_weaver_casted_spell(spells: Array[Line2D]) -> void:
 	for spell in spells:
+		spell_cast.emit()
+		await get_tree().create_timer(0.1).timeout
 		get(spell.name.to_lower()).call()
 
 func aries():
@@ -25,13 +31,17 @@ func aries():
 		spell.travel_direction = global_position.direction_to(get_global_mouse_position()).rotated(i * PI/180)
 		
 		rams.append(spell)
-		
+	
+	SoundManager.play('aries')
 	for ram in rams:
 		world.add_child(ram)
 		ram.show()
+	
+	spell_complete.emit()
 
 func cancer():
-	for i in range(0, 720, 20):
+	SoundManager.play('cancer')
+	for i in range(0, 1080, 20):
 		var r_spell = $Cancer.duplicate()
 		var l_spell : RigidBody2D
 		
@@ -40,6 +50,7 @@ func cancer():
 		r_spell.get_node('CollisionShape2D').disabled = false
 		
 		r_spell.global_position = player.global_position
+		r_spell.speed *= cancer_casting.sample(i/360.0)
 		
 		l_spell = r_spell.duplicate()
 		
@@ -51,6 +62,8 @@ func cancer():
 		r_spell.show()
 		l_spell.show()
 		await get_tree().create_timer(0.1).timeout
+	
+	spell_complete.emit()
 
 func libra():
 	if libra_on_cooldown:
@@ -59,7 +72,9 @@ func libra():
 	for body in body_in_aoe:
 		body.reduce_hp()
 	
+	SoundManager.play('libra')
 	$Libra.show()
+	spell_complete.emit()
 	await get_tree().create_timer(30).timeout
 	libra_on_cooldown = true
 	$Libra/Timer.start()

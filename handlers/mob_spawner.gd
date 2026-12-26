@@ -25,6 +25,7 @@ func _on_timer_timeout():
 	RNG.randomize()
 	var enemy : RigidBody2D = enemy_types.pick_random().duplicate()
 	
+	enemy.reference = false
 	enemy.set_collision_state(false)
 	enemy.add_to_group('Enemy')
 	enemy.sleeping = false

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d3guio8l6t877"]
+
+[ext_resource type="Script" uid="uid://o3i4qxqyenfv" path="res://resources/sound_manager.gd" id="1_yeelf"]
+[ext_resource type="AudioStream" uid="uid://ci7gqbnofmbbx" path="res://assets/sfx/ui/star.mp3" id="2_5je80"]
+[ext_resource type="AudioStream" uid="uid://cxni1w8p4etap" path="res://assets/sfx/constellations/aries-constellation.mp3" id="3_5eehk"]
+[ext_resource type="AudioStream" uid="uid://u6k0sn4xcvy" path="res://assets/sfx/constellations/cancer-constellation.mp3" id="4_c137b"]
+[ext_resource type="AudioStream" uid="uid://b6na8ayen1tjy" path="res://assets/sfx/constellations/libra-constellation.mp3" id="5_1k55a"]
+
+[node name="SoundManager" type="Node" unique_id=1215075395]
+script = ExtResource("1_yeelf")
+
+[node name="Star" type="AudioStreamPlayer" parent="." unique_id=1748363449]
+stream = ExtResource("2_5je80")
+volume_db = -10.0
+
+[node name="Aries" type="AudioStreamPlayer" parent="." unique_id=1637127897]
+stream = ExtResource("3_5eehk")
+volume_db = -10.0
+
+[node name="Cancer" type="AudioStreamPlayer" parent="." unique_id=581816861]
+stream = ExtResource("4_c137b")
+volume_db = -10.0
+
+[node name="Libra" type="AudioStreamPlayer" parent="." unique_id=171470568]
+stream = ExtResource("5_1k55a")
+volume_db = -10.0
+
+[node name="MusicDelay" type="Timer" parent="." unique_id=1966439088]
+one_shot = true

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs4itwx0a47bm"
-path="res://.godot/imported/libra.png-7df120479d62e28baba1e36d403970fd.ctex"
+uid="uid://bbhs72lkcg3vf"
+path="res://.godot/imported/cancer-crab-attack.png-41f5e775d33726a99d32c6be0b9ce8ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/spells/libra.png"
-dest_files=["res://.godot/imported/libra.png-7df120479d62e28baba1e36d403970fd.ctex"]
+source_file="res://assets/spells/cancer-crab-attack.png"
+dest_files=["res://.godot/imported/cancer-crab-attack.png-41f5e775d33726a99d32c6be0b9ce8ae.ctex"]
 
 [params]
 

@@ -1,17 +1,65 @@
 [gd_scene format=3 uid="uid://c22pcqgfs2bky"]
 
 [ext_resource type="Script" uid="uid://bv0c820kul3kj" path="res://handlers/spell_caster.gd" id="1_mbadd"]
-[ext_resource type="Texture2D" uid="uid://cl1s8iegoipkq" path="res://icon.svg" id="2_nycli"]
 [ext_resource type="Script" uid="uid://d4ni1h3w4y1nt" path="res://gameplay/tracking_projectile.gd" id="2_reyng"]
 [ext_resource type="Script" uid="uid://coh7lvvcy3niv" path="res://gameplay/projectile.gd" id="3_nycli"]
-[ext_resource type="Texture2D" uid="uid://bs4itwx0a47bm" path="res://assets/spells/libra.png" id="4_ekmt5"]
+[ext_resource type="Texture2D" uid="uid://cgju6n05dwbej" path="res://assets/spells/aries-ram-attack.png" id="3_yw1wc"]
+[ext_resource type="Texture2D" uid="uid://bs4itwx0a47bm" path="res://assets/spells/libra-aura.png" id="4_ekmt5"]
+[ext_resource type="Texture2D" uid="uid://bbhs72lkcg3vf" path="res://assets/spells/cancer-crab-attack.png" id="6_yw1wc"]
+
+[sub_resource type="Curve" id="Curve_ekmt5"]
+_limits = [0.0, 2.0, 0.0, 3.0]
+_data = [Vector2(0, 0.5538462), 0.0, 0.0, 0, 0, Vector2(1.0724638, 2), 0.0, 0.0, 0, 0, Vector2(1.7391303, 2), 0.0, 0.0, 0, 0, Vector2(3, 0.5538461), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
-size = Vector2(32, 32)
+size = Vector2(42, 50)
 
 [sub_resource type="Curve" id="Curve_nycli"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.26262626, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_yw1wc"]
+colors = PackedColorArray(1, 1, 1, 1, 0.32049134, 0.32049137, 0.32049137, 1)
+
+[sub_resource type="Animation" id="Animation_j2teb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8yvtv"]
+resource_name = "default"
+length = 0.5000166815683246
+loop_mode = 1
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vf71l"]
+_data = {
+&"RESET": SubResource("Animation_j2teb"),
+&"default": SubResource("Animation_8yvtv")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jxb28"]
 size = Vector2(160, 160)
@@ -30,6 +78,7 @@ fill_to = Vector2(0.88920456, 0.88920456)
 
 [node name="SpellCaster" type="Node2D" unique_id=828183375]
 script = ExtResource("1_mbadd")
+cancer_casting = SubResource("Curve_ekmt5")
 
 [node name="Aries" type="RigidBody2D" parent="." unique_id=1047827772]
 visible = false
@@ -37,8 +86,6 @@ collision_layer = 8
 collision_mask = 0
 input_pickable = true
 gravity_scale = 0.0
-freeze = true
-linear_damp = 0.1
 angular_damp = 1.0
 script = ExtResource("2_reyng")
 speed = 700.0
@@ -49,17 +96,24 @@ shape = SubResource("RectangleShape2D_710pl")
 disabled = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Aries" unique_id=2132236490]
+amount = 16
 emission_shape = 3
 emission_rect_extents = Vector2(16, 16)
 gravity = Vector2(0, 0)
 scale_amount_min = 3.0
 scale_amount_max = 7.0
 scale_amount_curve = SubResource("Curve_nycli")
+color = Color(0.8748561, 0.13644499, 0, 1)
+color_ramp = SubResource("Gradient_yw1wc")
 
 [node name="Sprite2D" type="Sprite2D" parent="Aries" unique_id=1068978730]
-modulate = Color(1, 0.36862746, 0, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_nycli")
+scale = Vector2(2, 2)
+texture = ExtResource("3_yw1wc")
+hframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Aries" unique_id=1856427165]
+libraries/ = SubResource("AnimationLibrary_vf71l")
+autoplay = &"default"
 
 [node name="Libra" type="Area2D" parent="." unique_id=1659731001]
 visible = false
@@ -92,6 +146,7 @@ visible = false
 collision_layer = 8
 collision_mask = 0
 gravity_scale = 0.0
+constant_torque = 10000.0
 script = ExtResource("3_nycli")
 damage = 2
 metadata/_custom_type_script = "uid://coh7lvvcy3niv"
@@ -101,17 +156,18 @@ shape = SubResource("RectangleShape2D_710pl")
 disabled = true
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="Cancer" unique_id=772332415]
+amount = 16
 emission_shape = 3
-emission_rect_extents = Vector2(16, 16)
+emission_rect_extents = Vector2(21, 25)
 gravity = Vector2(0, 0)
 scale_amount_min = 3.0
 scale_amount_max = 7.0
 scale_amount_curve = SubResource("Curve_nycli")
+color = Color(0.27450982, 0.34117648, 1, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="Cancer" unique_id=1737227546]
-modulate = Color(0.27450982, 0.34117648, 1, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_nycli")
+scale = Vector2(2, 2)
+texture = ExtResource("6_yw1wc")
 
 [connection signal="body_entered" from="Libra" to="." method="_on_libra_body_entered"]
 [connection signal="body_exited" from="Libra" to="." method="_on_libra_body_exited"]

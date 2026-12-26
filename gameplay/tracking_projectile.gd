@@ -21,6 +21,7 @@ func _physics_process(delta: float) -> void:
 		if global_position.distance_to(enemy.global_position) < distance:
 			closest_enemy = enemy
 	
+	rotate(global_position.angle_to(closest_enemy.global_position) - rotation + PI/2)
 	linear_velocity = speed * global_position.direction_to(closest_enemy.global_position)
 	$CPUParticles2D.emitting = true
 

@@ -11,6 +11,7 @@ extends RigidBody2D
 @onready var player : CharacterBody2D = world.get_node('Player')
 @onready var caster : Node2D = world.get_node('SpellCaster')
 
+var reference := true
 @onready var liberated := false
 @onready var health : int = max_hp:
 	set(value):
@@ -30,6 +31,10 @@ func _ready() -> void:
 	$ProgressBar.value = health
 	
 	$AnimationPlayer.animation_finished.connect(_on_animation_player_animation_finished)
+	
+	for i in get_children():
+		if i is AudioStreamPlayer2D and not reference:
+			i.play()
 
 func _physics_process(delta: float) -> void:
 	var target = global_position.direction_to(player.global_position)

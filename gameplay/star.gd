@@ -52,6 +52,7 @@ func _on_mouse_entered() -> void:
 	
 	if not placed and get_tree().get_nodes_in_group('Held_Star').size() == 0:
 		self.add_to_group('Held_Star')
+		SoundManager.play('star')
 		captured = false
 		held = true
 
