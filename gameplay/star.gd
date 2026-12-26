@@ -60,7 +60,7 @@ func cast():
 	if not placed:
 		return
 	
-	$CPUParticles2D.emitting = true
+	$CastParticles.emitting = true
 
 func release():
 	self.set_collision_mask_value(2, true)

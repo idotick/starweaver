@@ -67,7 +67,6 @@ func update_animation_parameters():
 func _on_spell_caster_spell_cast() -> void:
 	attacking = true
 	casting = false
-	await get_tree().create_timer(0.1).timeout
 	update_animation_parameters()
 
 func _on_spell_caster_spell_complete() -> void:

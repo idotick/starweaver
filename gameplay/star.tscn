@@ -9,10 +9,6 @@ radius = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_ts24s"]
 radius = 32.0
 
-[sub_resource type="Curve" id="Curve_ts24s"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
 [sub_resource type="Animation" id="Animation_wqgga"]
 length = 0.001
 tracks/0/type = "value"
@@ -52,6 +48,14 @@ _data = {
 &"twinkle": SubResource("Animation_fsnjx")
 }
 
+[sub_resource type="Curve" id="Curve_wqgga"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ts24s"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="Star" type="RigidBody2D" unique_id=1953396322 groups=["Star"]]
 collision_mask = 0
 input_pickable = true
@@ -82,7 +86,18 @@ process_callback = 0
 wait_time = 0.3
 one_shot = true
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=965491704]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=862117704]
+libraries/ = SubResource("AnimationLibrary_wivsu")
+autoplay = &"twinkle"
+
+[node name="OrbitParticles" type="CPUParticles2D" parent="." unique_id=951218061]
+amount = 10
+gravity = Vector2(0, 0)
+scale_amount_min = 2.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_wqgga")
+
+[node name="CastParticles" type="CPUParticles2D" parent="." unique_id=965491704]
 emitting = false
 amount = 25
 lifetime = 0.25
@@ -95,10 +110,6 @@ scale_amount_min = 3.0
 scale_amount_max = 10.0
 scale_amount_curve = SubResource("Curve_ts24s")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=862117704]
-libraries/ = SubResource("AnimationLibrary_wivsu")
-autoplay = &"twinkle"
-
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_mouse_entered"]
 [connection signal="timeout" from="CollisionTimer" to="." method="_on_collision_timer_timeout"]
-[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]
+[connection signal="finished" from="CastParticles" to="." method="_on_cpu_particles_2d_finished"]
