@@ -94,6 +94,9 @@ _data = {
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="Gradient" id="Gradient_ts24s"]
+colors = PackedColorArray(0, 0.7490196, 0.94509804, 1, 1, 1, 1, 0)
+
 [sub_resource type="Curve" id="Curve_ts24s"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -137,11 +140,13 @@ libraries/ = SubResource("AnimationLibrary_wivsu")
 autoplay = &"twinkle"
 
 [node name="OrbitParticles" type="CPUParticles2D" parent="." unique_id=951218061]
-amount = 10
+z_index = -1
+amount = 15
 gravity = Vector2(0, 0)
 scale_amount_min = 2.0
 scale_amount_max = 10.0
 scale_amount_curve = SubResource("Curve_wqgga")
+color_ramp = SubResource("Gradient_ts24s")
 
 [node name="CastParticles" type="CPUParticles2D" parent="." unique_id=965491704]
 emitting = false

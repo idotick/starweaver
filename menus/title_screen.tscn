@@ -56,5 +56,6 @@ offset_transform_enabled = true
 theme_override_font_sizes/font_size = 32
 action_mode = 0
 text = "Play"
+flat = true
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
