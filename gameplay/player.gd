@@ -10,6 +10,7 @@ const SPEED = 150.0
 @onready var prev_direction : Vector2
 @onready var direction : Vector2
 @onready var attack_direction : Vector2
+@onready var hurt_direction : Vector2
 
 @onready var health : int = 100:
 	set(value):
@@ -31,8 +32,10 @@ func _physics_process(_delta: float):
 	
 	direction = Input.get_vector('move_left', 'move_right', 'move_up', 'move_down')
 	
-	if direction != Vector2.ZERO:
+	if direction != Vector2.ZERO and direction != hurt_direction:
 		prev_direction = direction
+	
+	health = 25
 	
 	if get_tree().get_node_count_in_group('Held_Star') > 0:
 		attack_direction = prev_direction
@@ -61,7 +64,7 @@ func update_animation_parameters():
 	animation_tree.set('parameters/conditions/is_hurt', hurting)
 	animation_tree.set('parameters/conditions/is_dying', dead)
 	
-	animation_tree.set('parameters/Hurt/blend_position', prev_direction)
+	animation_tree.set('parameters/Hurt/blend_position', -hurt_direction)
 	animation_tree.set('parameters/Idle/blend_position', prev_direction)
 	animation_tree.set('parameters/Walk/blend_position', prev_direction)
 	animation_tree.set('parameters/Attack/blend_position', attack_direction)
@@ -72,11 +75,18 @@ func _on_spell_caster_spell_cast() -> void:
 
 func _on_spell_caster_spell_complete() -> void:
 	attacking = false
-	#update_animation_parameters()
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
+	hurt_direction = body.global_position.direction_to(global_position)
+	global_position += 50 * hurt_direction
+	move_and_slide()
+	
 	hurting = true
 	health -= body.damage
+	SoundManager.play('damage')
+	
+	$Hurtbox/CollisionShape2D.set_deferred('disabled', true)
+	$IFrames.start()
 
 func _on_hp_changed(hp: int) -> void:
 	if health <= 0:
@@ -95,3 +105,6 @@ func _on_casting_buffer_timeout() -> void:
 
 func _on_game_timer_running(state: bool) -> void:
 	input_frozen = !state
+
+func _on_i_frames_timeout() -> void:
+	$Hurtbox/CollisionShape2D.set_deferred('disabled', false)

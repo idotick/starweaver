@@ -1,5 +1,6 @@
-[gd_scene format=3 uid="uid://d3ugxfsuaeu7y"]
+[gd_scene format=3 uid="uid://dpf7i2x8d56ci"]
 
+[ext_resource type="Script" uid="uid://tlrbthrcbfie" path="res://gameplay/world.gd" id="1_cegan"]
 [ext_resource type="PackedScene" uid="uid://bnwvoxf64pkcn" path="res://gameplay/player.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cpwx340wcxowf" path="res://gameplay/camera.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://b0jyd2hecsi3e" path="res://gameplay/star.tscn" id="4_1bvp3"]
@@ -12,12 +13,82 @@
 [ext_resource type="Script" uid="uid://kxj33u6mfex6" path="res://handlers/game_timer.gd" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dvkob5ks0840m" path="res://gameplay/enemy.tscn" id="8_4c57u"]
 [ext_resource type="Script" uid="uid://nmuw0m31bqfq" path="res://handlers/asteroid_spawner.gd" id="8_w48qg"]
+[ext_resource type="Texture2D" uid="uid://sotw8b3q63d2" path="res://assets/ui/healthbar.png" id="9_getpj"]
 [ext_resource type="Script" uid="uid://bkiqli85l2x1v" path="res://handlers/hp_handler.gd" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://bhx638qf6tbpk" path="res://assets/ui/healthbar-progress.png" id="10_ryguw"]
 [ext_resource type="Texture2D" uid="uid://caiotkspx3200" path="res://assets/enemies/enemy1.png" id="12_vivmo"]
 [ext_resource type="Texture2D" uid="uid://buwda6pyejc2l" path="res://assets/enemies/enemy2.png" id="12_w48qg"]
 [ext_resource type="AudioStream" uid="uid://sxdtflxnjp1k" path="res://assets/sfx/enemy/wisp.mp3" id="13_yaehf"]
 [ext_resource type="Texture2D" uid="uid://djoxgldgka7nw" path="res://assets/enemies/enemy3.png" id="14_2cqfq"]
+[ext_resource type="AudioStream" uid="uid://dc373d2g8ehlt" path="res://assets/sfx/enemy/skeleton-transform.mp3" id="17_0odxb"]
 [ext_resource type="PackedScene" uid="uid://dhmjglh5fo1l" path="res://gameplay/card_selector.tscn" id="18_074og"]
+[ext_resource type="AudioStream" uid="uid://g23wnr6ymrau" path="res://assets/sfx/enemy/skeleton-death.mp3" id="18_lswn8"]
+[ext_resource type="AudioStream" uid="uid://cailtu72uba20" path="res://assets/sfx/enemy/wisp-death.mp3" id="19_ryguw"]
+[ext_resource type="AudioStream" uid="uid://csirofnkf0oqv" path="res://assets/sfx/enemy/eye-death.mp3" id="22_d13ii"]
+[ext_resource type="PackedScene" uid="uid://bwa18gce0k6vl" path="res://gameplay/multistage_enemy.tscn" id="24_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://c74c24ydlwga3" path="res://assets/enemies/enemy4.png" id="25_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://bi4grv1gj5jbr" path="res://assets/enemies/enemy4.5.png" id="26_kq58d"]
+
+[sub_resource type="Gradient" id="Gradient_8pc20"]
+offsets = PackedFloat32Array(0, 0.2853261, 0.6168478)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.4862745, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_710pl"]
+gradient = SubResource("Gradient_8pc20")
+width = 768
+height = 768
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_getpj"]
+offsets = PackedFloat32Array(0.60597825, 1)
+colors = PackedColorArray(0.44313726, 0, 0, 0, 0.44313726, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_k2rp5"]
+gradient = SubResource("Gradient_getpj")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_ryguw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_d13ii"]
+resource_name = "default"
+length = 1.5330000000000001
+loop_mode = 1
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.3333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.40784314)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1u8w0"]
+_data = {
+&"RESET": SubResource("Animation_ryguw"),
+&"default": SubResource("Animation_d13ii")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vivmo"]
 size = Vector2(32, 38)
@@ -94,12 +165,19 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yaehf"]
 size = Vector2(42, 64)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_seu75"]
+size = Vector2(39, 48.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_htxhm"]
+size = Vector2(45, 45)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2cqfq"]
 size = Vector2(42, 32)
 
 [node name="Main" type="Node2D" unique_id=1247904285]
 
 [node name="World" type="Node2D" parent="." unique_id=1388298730]
+script = ExtResource("1_cegan")
 
 [node name="Parallax2D" type="Parallax2D" parent="World" unique_id=1952556681]
 modulate = Color(1, 1, 1, 0.6156863)
@@ -123,28 +201,45 @@ script = ExtResource("2_0xm2m")
 
 [node name="SpellCaster" parent="World" unique_id=828183375 instance=ExtResource("5_5vw27")]
 
-[node name="Star" parent="World" unique_id=1953396322 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+[node name="Star1" parent="World" unique_id=1953396322 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
 position = Vector2(50, 0)
 player = NodePath("../Player")
 
 [node name="Star2" parent="World" unique_id=516460988 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
-position = Vector2(0, -50)
+position = Vector2(50, 50)
 player = NodePath("../Player")
 
 [node name="Star3" parent="World" unique_id=1823694317 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
-position = Vector2(-50, 0)
-player = NodePath("../Player")
-
-[node name="Star4" parent="World" unique_id=2035092390 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
 position = Vector2(0, 50)
 player = NodePath("../Player")
 
-[node name="Star5" parent="World" unique_id=1021169020 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
-position = Vector2(94, 72)
+[node name="Star4" parent="World" unique_id=788055721 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(-50, 50)
+player = NodePath("../Player")
+
+[node name="Star5" parent="World" unique_id=659749785 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(-50, 0)
+player = NodePath("../Player")
+
+[node name="Star6" parent="World" unique_id=1035906742 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(-50, -50)
+player = NodePath("../Player")
+
+[node name="Star7" parent="World" unique_id=1553711639 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(0, -50)
+player = NodePath("../Player")
+
+[node name="Star8" parent="World" unique_id=705683762 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
+position = Vector2(50, -50)
 player = NodePath("../Player")
 
 [node name="Player" parent="World" unique_id=1124345741 instance=ExtResource("1_ig7tw")]
+light_mask = 1
 z_index = 6
+
+[node name="PointLight2D" type="PointLight2D" parent="World/Player" unique_id=2012320422]
+blend_mode = 2
+texture = SubResource("GradientTexture2D_710pl")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="World/Player" unique_id=345410858]
 remote_path = NodePath("../../Camera")
@@ -152,11 +247,38 @@ remote_path = NodePath("../../Camera")
 [node name="RemoteTransform2D2" type="RemoteTransform2D" parent="World/Player" unique_id=747384733]
 remote_path = NodePath("../../SpellCaster")
 
+[node name="CanvasModulate" type="CanvasModulate" parent="World" unique_id=228254540]
+color = Color(0, 0, 0, 1)
+
 [node name="ScreenFX" type="CanvasLayer" parent="." unique_id=783333300]
+
+[node name="HPLowIndicator" type="TextureRect" parent="ScreenFX" unique_id=414745452]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_k2rp5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ScreenFX/HPLowIndicator" unique_id=367215457]
+libraries/ = SubResource("AnimationLibrary_1u8w0")
+autoplay = &"default"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=777586144]
 
 [node name="CardSelector" parent="UI" unique_id=464233884 instance=ExtResource("18_074og")]
+
+[node name="HP" type="TextureProgressBar" parent="UI" unique_id=500646792]
+offset_right = 112.0
+offset_bottom = 48.0
+scale = Vector2(2, 2)
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.1, 0.1)
+value = 100.0
+texture_under = ExtResource("9_getpj")
+texture_progress = ExtResource("10_ryguw")
+texture_progress_offset = Vector2(47, 27)
 
 [node name="Time" type="Label" parent="UI" unique_id=1188721594]
 anchors_preset = 5
@@ -167,20 +289,11 @@ offset_right = 21.0
 offset_bottom = 23.0
 grow_horizontal = 2
 offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(0, 0.5)
-theme_override_font_sizes/font_size = 32
+offset_transform_position_ratio = Vector2(0, 1)
+theme_override_font_sizes/font_size = 48
 text = "10:00"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="HP" type="Label" parent="UI" unique_id=698380518]
-offset_right = 42.0
-offset_bottom = 23.0
-offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(0.5, 0.5)
-theme_override_font_sizes/font_size = 32
-text = "100"
-horizontal_alignment = 1
 
 [node name="Label" type="Label" parent="UI" unique_id=1649666032]
 anchors_preset = 1
@@ -199,6 +312,11 @@ clip_text = true
 
 [node name="GameTimer" type="Node2D" parent="Handlers" unique_id=2049435740]
 script = ExtResource("7_272bh")
+
+[node name="AbilityTimer" type="Timer" parent="Handlers/GameTimer" unique_id=1037411133]
+process_callback = 0
+wait_time = 120.0
+one_shot = true
 
 [node name="StarHandler" type="Node2D" parent="Handlers" unique_id=1829525717]
 script = ExtResource("6_7mycd")
@@ -222,16 +340,42 @@ wait_time = 0.1
 [node name="MobSpawner" type="Node2D" parent="Handlers" unique_id=551154189]
 script = ExtResource("6_272bh")
 
-[node name="WispSmall" parent="Handlers/MobSpawner" unique_id=226877944 instance=ExtResource("8_4c57u")]
+[node name="WispDeathSFX" type="AudioStreamPlayer2D" parent="Handlers/MobSpawner" unique_id=846430502]
+stream = ExtResource("19_ryguw")
+volume_db = 10.0
+max_distance = 1000.0
+
+[node name="SkelBodyDeathSFX" type="AudioStreamPlayer2D" parent="Handlers/MobSpawner" unique_id=2013007692]
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
+stream = ExtResource("17_0odxb")
+volume_db = -10.0
+max_distance = 1000.0
+
+[node name="SkelHeadDeathSFX" type="AudioStreamPlayer2D" parent="Handlers/MobSpawner" unique_id=941478558]
+stream = ExtResource("18_lswn8")
+volume_db = -10.0
+max_distance = 1000.0
+
+[node name="EyeDeathSFX" type="AudioStreamPlayer2D" parent="Handlers/MobSpawner" unique_id=96149997]
+stream = ExtResource("22_d13ii")
+volume_db = -10.0
+max_distance = 1000.0
+
+[node name="WispSmall" parent="Handlers/MobSpawner" unique_id=226877944 node_paths=PackedStringArray("death_sound") instance=ExtResource("8_4c57u")]
 visible = false
 sleeping = true
 freeze = true
 collision_shape = SubResource("RectangleShape2D_vivmo")
 damage = 4
+death_sound = NodePath("../WispDeathSFX")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Handlers/MobSpawner/WispSmall" unique_id=1930127293]
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
 
 [node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/WispSmall" unique_id=494490755]
 clip_children = 2
-light_mask = 0
 position = Vector2(0, -10)
 scale = Vector2(2, 2)
 texture = ExtResource("12_w48qg")
@@ -261,19 +405,22 @@ show_percentage = false
 
 [node name="Wisp" type="AudioStreamPlayer2D" parent="Handlers/MobSpawner/WispSmall" unique_id=363368554]
 stream = ExtResource("13_yaehf")
-volume_db = -10.0
-attenuation = 2.0
+max_distance = 1000.0
 
-[node name="WispLarge" parent="Handlers/MobSpawner" unique_id=241527232 instance=ExtResource("8_4c57u")]
+[node name="WispLarge" parent="Handlers/MobSpawner" unique_id=241527232 node_paths=PackedStringArray("death_sound") instance=ExtResource("8_4c57u")]
 visible = false
 sleeping = true
 freeze = true
 collision_shape = SubResource("RectangleShape2D_yaehf")
 damage = 4
+death_sound = NodePath("../WispDeathSFX")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Handlers/MobSpawner/WispLarge" unique_id=1300607418]
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
 
 [node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/WispLarge" unique_id=570825787]
 clip_children = 2
-light_mask = 0
 position = Vector2(0, -14)
 scale = Vector2(2, 2)
 texture = ExtResource("12_vivmo")
@@ -303,16 +450,105 @@ show_percentage = false
 
 [node name="Wisp" type="AudioStreamPlayer2D" parent="Handlers/MobSpawner/WispLarge" unique_id=891392146]
 stream = ExtResource("13_yaehf")
-volume_db = -10.0
-attenuation = 2.0
+max_distance = 1000.0
 
-[node name="Eyeball" parent="Handlers/MobSpawner" unique_id=1736841263 instance=ExtResource("8_4c57u")]
+[node name="Skeleton" parent="Handlers/MobSpawner" unique_id=483668596 node_paths=PackedStringArray("transformed_state", "death_sound") instance=ExtResource("24_xuqvo")]
+visible = false
+transformed_state = NodePath("../SkelHead")
+collision_shape = SubResource("RectangleShape2D_seu75")
+max_hp = 20
+damage = 6
+speed = 25.0
+start_spawn = 170.0
+end_spawn = 470.0
+death_sound = NodePath("../SkelBodyDeathSFX")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Handlers/MobSpawner/Skeleton" unique_id=1170943981]
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/Skeleton" unique_id=681119197]
+clip_children = 2
+scale = Vector2(2, 2)
+texture = ExtResource("25_qsp4k")
+hframes = 4
+
+[node name="Polygon2D" type="Polygon2D" parent="Handlers/MobSpawner/Skeleton/Sprite2D" unique_id=1955988296]
+visible = false
+polygon = PackedVector2Array(-100, -104, 92, -104, 92, 100, -100, 100)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Handlers/MobSpawner/Skeleton" unique_id=930254568]
+libraries/ = SubResource("AnimationLibrary_2cqfq")
+autoplay = &"default"
+
+[node name="ProgressBar" type="ProgressBar" parent="Handlers/MobSpawner/Skeleton" unique_id=2031265693]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = 72.0
+offset_right = 32.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+show_percentage = false
+
+[node name="SkelHead" parent="Handlers/MobSpawner" unique_id=555062443 node_paths=PackedStringArray("death_sound") instance=ExtResource("8_4c57u")]
+visible = false
+collision_shape = SubResource("RectangleShape2D_htxhm")
+max_hp = 10
+damage = 6
+spawnable = false
+death_sound = NodePath("../SkelHeadDeathSFX")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Handlers/MobSpawner/SkelHead" unique_id=182831195]
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/SkelHead" unique_id=612587327]
+clip_children = 2
+scale = Vector2(2, 2)
+texture = ExtResource("26_kq58d")
+hframes = 4
+
+[node name="Polygon2D" type="Polygon2D" parent="Handlers/MobSpawner/SkelHead/Sprite2D" unique_id=1786659633]
+visible = false
+polygon = PackedVector2Array(-100, -104, 92, -104, 92, 100, -100, 100)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Handlers/MobSpawner/SkelHead" unique_id=1277713882]
+libraries/ = SubResource("AnimationLibrary_2cqfq")
+autoplay = &"default"
+
+[node name="ProgressBar" type="ProgressBar" parent="Handlers/MobSpawner/SkelHead" unique_id=18495095]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 32.0
+offset_right = 20.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+show_percentage = false
+
+[node name="Eyeball" parent="Handlers/MobSpawner" unique_id=1736841263 node_paths=PackedStringArray("death_sound") instance=ExtResource("8_4c57u")]
 visible = false
 sleeping = true
 freeze = true
 collision_shape = SubResource("RectangleShape2D_2cqfq")
 max_hp = 5
-speed = 175.0
+speed = 150.0
+start_spawn = 300.0
+end_spawn = 600.0
+death_sound = NodePath("../EyeDeathSFX")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Handlers/MobSpawner/Eyeball" unique_id=1887845644]
+position = Vector2(0, -10)
+scale = Vector2(2, 2)
 
 [node name="Sprite2D" type="Sprite2D" parent="Handlers/MobSpawner/Eyeball" unique_id=179691955]
 clip_children = 2
@@ -355,12 +591,16 @@ script = ExtResource("9_kek77")
 [connection signal="spell_cast" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_cast"]
 [connection signal="spell_complete" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_complete"]
 [connection signal="hp_changed" from="World/Player" to="Handlers/HPHandler" method="_on_player_hp_changed"]
+[connection signal="last_card" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_last_card"]
 [connection signal="spell_granted" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_spell_granted"]
+[connection signal="ability_select" from="Handlers/GameTimer" to="UI/CardSelector" method="_on_game_timer_ability_select"]
+[connection signal="timer_running" from="Handlers/GameTimer" to="World" method="_on_game_timer_running"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="World/Player" method="_on_game_timer_running"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/StarHandler" method="_on_game_timer_running"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/AsteroidSpawner" method="_on_game_timer_running"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/MobSpawner" method="_on_game_timer_running"]
 [connection signal="tutorial_start" from="Handlers/GameTimer" to="UI/CardSelector" method="_on_game_timer_tutorial_start"]
+[connection signal="timeout" from="Handlers/GameTimer/AbilityTimer" to="Handlers/GameTimer" method="_on_ability_timer_timeout"]
 [connection signal="cast_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_cast_spell"]
 [connection signal="cast_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_cast_spell"]
 [connection signal="clear_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_clear_spell"]

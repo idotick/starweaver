@@ -2,17 +2,29 @@ extends Node
 
 signal silenced
 
+@onready var damage := $Damage
 @onready var star := $Star
 @onready var aries := $Aries
 @onready var cancer := $Cancer
 @onready var libra := $Libra
-#@onready var star := $Star
+
+@onready var click := $Click
+@onready var card_select := $CardSelect
+@onready var hp_low := $HPLow
+
+@onready var title_music := $TitleMusic
+@onready var game_music := $GameMusic
 
 @onready var music_delay: Timer = $MusicDelay
 @onready var RNG := RandomNumberGenerator.new()
 
 var is_playing : Array[AudioStreamPlayer] = []
 var to_replay : AudioStreamPlayer
+
+
+func verify_playing(key: String):
+	var sound : AudioStreamPlayer = get(key)
+	return sound in is_playing
 
 
 func play(key: String) -> void:
@@ -101,7 +113,6 @@ func on_sfx_finished() -> void:
 	for sound in is_playing:
 		if !sound.name.ends_with("Music") and not sound.playing:
 			is_playing.erase(sound)
-
 
 func on_music_finished() -> void:
 	RNG.randomize()

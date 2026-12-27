@@ -6,7 +6,7 @@ signal clear_spell
 signal on_cooldown
 signal finish_spell
 
-@onready var n_stars : int = 0
+#@onready var star : PackedScene = preload("res://gameplay/star.tscn")
 @onready var captured_stars : Array[RigidBody2D]
 @onready var casted : bool = false
 
@@ -15,7 +15,6 @@ func _ready() -> void:
 
 func initiate_stars():
 	var stars = get_tree().get_nodes_in_group("Star")
-	n_stars = len(stars)
 	
 	for star in stars:
 		star.connect('harnessed', add_star_node)
@@ -46,7 +45,8 @@ func end_camera_shake():
 
 func _on_game_timer_running(state: bool) -> void:
 	var stars = get_tree().get_nodes_in_group("Star")
-	
 	for star in stars:
 		star.sleeping = !state
 		star.freeze = !state
+	
+	star_release()

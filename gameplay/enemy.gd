@@ -7,9 +7,14 @@ extends RigidBody2D
 @export var damage : int = 2
 @export var speed : float = 50
 
+@export var spawnable := true
+@export var start_spawn: float = 0
+@export var end_spawn: float = 300.0
+
+@export var death_sound : AudioStreamPlayer2D
+
 @onready var world : Node2D = get_tree().current_scene.get_node('World')
 @onready var player : CharacterBody2D = world.get_node('Player')
-@onready var caster : Node2D = world.get_node('SpellCaster')
 
 var reference := true
 @onready var liberated := false
@@ -21,14 +26,16 @@ var reference := true
 		return health
 
 func set_collision_state(state: bool):
-	$CollisionShape2D.disabled = state
-	$Hurtbox/CollisionShape2D.disabled = state
+	$CollisionShape2D.set_deferred('disabled', state)
+	$Hurtbox/CollisionShape2D.set_deferred('disabled', state)
 
 func _ready() -> void:
 	$Hurtbox/CollisionShape2D.shape = collision_shape
 	$CollisionShape2D.shape = collision_shape
 	$ProgressBar.max_value = max_hp
 	$ProgressBar.value = health
+	
+	$RemoteTransform2D.remote_path = death_sound.get_path()
 	
 	$AnimationPlayer.animation_finished.connect(_on_animation_player_animation_finished)
 	
@@ -51,6 +58,10 @@ func reduce_hp():
 	$ProgressBar.value = health
 	liberated = true
 
+func handle_death():
+	death_sound.play()
+	queue_free()
+
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	health -= body.damage
 	$AnimationPlayer.play("hurt")
@@ -58,7 +69,7 @@ func _on_hurtbox_body_entered(body: Node2D) -> void:
 	body.queue_free()
 	
 	if health <= 0:
-		queue_free()
+		handle_death()
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == 'hurt':

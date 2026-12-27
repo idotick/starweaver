@@ -122,7 +122,6 @@ shape = SubResource("CircleShape2D_ts24s")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164504622]
 modulate = Color(1, 1, 1, 0.78431374)
 clip_children = 2
-light_mask = 2
 scale = Vector2(2, 2)
 texture = ExtResource("2_ts24s")
 hframes = 7

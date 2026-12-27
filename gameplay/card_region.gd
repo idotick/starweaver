@@ -13,6 +13,7 @@ func set_id(id: int):
 	$CardPositioner/Sprite2D.frame = id
 
 func _on_button_mouse_entered() -> void:
+	SoundManager.play('card_select')
 	$AnimationPlayer.play("hover")
 
 func _on_button_mouse_exited() -> void:
@@ -22,4 +23,5 @@ func _on_hover_delay_timeout() -> void:
 	$AnimationPlayer.play_backwards("hover")
 
 func _on_button_pressed() -> void:
+	SoundManager.play('click')
 	card_chosen.emit(sprite_id)

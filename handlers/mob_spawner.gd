@@ -6,11 +6,13 @@ const SPAWN_RADIUS = 100
 
 @onready var world : Node2D = get_tree().current_scene.get_node('World')
 @onready var camera : Camera2D = get_tree().current_scene.get_node('World/Camera')
+@onready var handlers : Node2D = get_tree().current_scene.get_node('Handlers')
+@onready var game_timer : Node2D = handlers.get_node('GameTimer')
 
 @onready var camera_start : Vector2
 @onready var camera_end : Vector2
 
-@onready var enemy_types : Array[RigidBody2D]
+@onready var enemy_types : Array[Enemy]
 
 func _ready():
 	for child in get_children():
@@ -23,7 +25,12 @@ func _physics_process(delta: float):
 
 func _on_timer_timeout():
 	RNG.randomize()
-	var enemy : RigidBody2D = enemy_types.pick_random().duplicate()
+	var valid_choices : Array[Enemy]
+	for enemy in enemy_types:
+		if enemy.start_spawn <= game_timer.get_runtime() and enemy.end_spawn > game_timer.get_runtime() and enemy.spawnable:
+			valid_choices.append(enemy)
+	
+	var enemy : Enemy = valid_choices.pick_random().duplicate()
 	
 	enemy.reference = false
 	enemy.set_collision_state(false)
@@ -52,7 +59,8 @@ func _on_timer_timeout():
 	enemy.show()
 	$Timer.wait_time = RNG.randf_range(0.1, 5)
 
-
 func _on_game_timer_running(running: bool) -> void:
 	if running:
 		$Timer.start()
+	else:
+		$Timer.stop()

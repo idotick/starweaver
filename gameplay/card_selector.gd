@@ -1,6 +1,7 @@
 extends Control
 
 signal spell_granted
+signal last_card
 
 const CARD = preload("res://gameplay/card_region.tscn")
 const MAX_SELECTION := 3
@@ -24,12 +25,17 @@ func _ready() -> void:
 
 func make_selection():
 	var to_select : Array[String]
+	var n_to_unlock : int
 	
 	for spell in available_spells:
 		if spell in Globals.unlocked_skills:
 			continue
 		
 		to_select.append(spell)
+		n_to_unlock += 1
+	
+	if n_to_unlock == 1:
+		last_card.emit()
 	
 	var selection: Array[String]
 	for i in MAX_SELECTION:
@@ -55,7 +61,14 @@ func set_selection(choices: Array[String]):
 func grant_spell(id: int):
 	Globals.unlocked_skills.append(SPELL_ORGANIZATION.find_key(id))
 	spell_granted.emit()
+	
+	for child in $MarginContainer/HBoxContainer.get_children():
+		child.queue_free()
+	
 	hide()
 
 func _on_game_timer_tutorial_start() -> void:
 	set_selection(['Aries'])
+
+func _on_game_timer_ability_select() -> void:
+	make_selection()

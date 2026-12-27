@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bdqngnuhdr037" path="res://assets/statics/zoltraak.png" id="3_ysoui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_710pl"]
-size = Vector2(12, 14)
+size = Vector2(10, 10)
 
 [sub_resource type="Animation" id="Animation_8pc20"]
 length = 0.001
@@ -847,11 +847,10 @@ colors = PackedColorArray(0.90588236, 0.95686275, 1, 1, 0.64705884, 0.8392157, 1
 [node name="Player" type="CharacterBody2D" unique_id=1816332762]
 light_mask = 2
 collision_layer = 2
-collision_mask = 0
+collision_mask = 4
 script = ExtResource("1_8pc20")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1082175585]
-light_mask = 2
 scale = Vector2(2, 2)
 texture = ExtResource("2_8pc20")
 hframes = 8
@@ -907,8 +906,13 @@ scale_amount_min = 4.0
 scale_amount_max = 4.0
 scale_amount_curve = SubResource("Curve_jriu6")
 color_ramp = SubResource("Gradient_wfdkp")
+[node name="IFrames" type="Timer" parent="." unique_id=1983684516]
+process_callback = 0
+wait_time = 0.5
+one_shot = true
 
 [connection signal="hp_changed" from="." to="." method="_on_hp_changed"]
 [connection signal="animation_finished" from="AnimationTree" to="." method="_on_animation_tree_animation_finished"]
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
 [connection signal="timeout" from="CastingBuffer" to="." method="_on_casting_buffer_timeout"]
+[connection signal="timeout" from="IFrames" to="." method="_on_i_frames_timeout"]

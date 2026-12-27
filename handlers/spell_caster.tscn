@@ -80,13 +80,15 @@ fill_to = Vector2(0.88920456, 0.88920456)
 script = ExtResource("1_mbadd")
 cancer_casting = SubResource("Curve_ekmt5")
 
-[node name="Aries" type="RigidBody2D" parent="." unique_id=1047827772]
+[node name="Aries" type="RigidBody2D" parent="." unique_id=1047827772 node_paths=PackedStringArray("lifetime_timer")]
+visible = false
 collision_layer = 8
 collision_mask = 0
 input_pickable = true
 gravity_scale = 0.0
 angular_damp = 1.0
 script = ExtResource("2_reyng")
+lifetime_timer = NodePath("Timer")
 speed = 700.0
 metadata/_custom_type_script = "uid://d4ni1h3w4y1nt"
 
@@ -114,7 +116,13 @@ hframes = 3
 libraries/ = SubResource("AnimationLibrary_vf71l")
 autoplay = &"default"
 
+[node name="Timer" type="Timer" parent="Aries" unique_id=644957701]
+process_callback = 0
+wait_time = 40.0
+one_shot = true
+
 [node name="Libra" type="Area2D" parent="." unique_id=1659731001]
+visible = false
 collision_layer = 0
 collision_mask = 4
 
@@ -140,6 +148,7 @@ wait_time = 120.0
 one_shot = true
 
 [node name="Cancer" type="RigidBody2D" parent="." unique_id=990870128]
+visible = false
 collision_layer = 8
 collision_mask = 0
 gravity_scale = 0.0

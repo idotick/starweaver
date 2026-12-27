@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bwa18gce0k6vl"]
+
+[ext_resource type="PackedScene" uid="uid://dvkob5ks0840m" path="res://gameplay/enemy.tscn" id="1_c04gs"]
+[ext_resource type="Script" uid="uid://cvgsqdfvbw1kk" path="res://gameplay/multistage_enemy.gd" id="2_i8byf"]
+
+[node name="MultistageEnemy" unique_id=226877944 instance=ExtResource("1_c04gs")]
+script = ExtResource("2_i8byf")

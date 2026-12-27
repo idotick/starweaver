@@ -48,3 +48,5 @@ func _on_asteroid_timer_timeout() -> void:
 func _on_game_timer_running(running: bool) -> void:
 	if running:
 		$Timer.start()
+	else:
+		$Timer.stop()
