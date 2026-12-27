@@ -1,12 +1,8 @@
-extends Panel
+extends Control
 
 signal card_chosen(id: int)
 
 @export var sprite_id : int = -1
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
 
 func set_id(id: int):
 	sprite_id = id

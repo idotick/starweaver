@@ -1,7 +1,7 @@
 extends Node2D
 
 signal liberate
-signal spell_cast
+signal spell_cast(spell: String)
 signal spell_complete
 
 @export var cancer_casting : Curve
@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func _on_spell_weaver_casted_spell(spells: Array[Line2D]) -> void:
 	for spell in spells:
-		spell_cast.emit()
+		spell_cast.emit(spell.name)
 		await get_tree().create_timer(0.1).timeout
 		get(spell.name.to_lower()).call()
 

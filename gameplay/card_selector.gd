@@ -1,6 +1,6 @@
 extends Control
 
-signal spell_granted
+signal spell_granted(spell: String)
 signal last_card
 
 const CARD = preload("res://gameplay/card_region.tscn")
@@ -60,7 +60,7 @@ func set_selection(choices: Array[String]):
 
 func grant_spell(id: int):
 	Globals.unlocked_skills.append(SPELL_ORGANIZATION.find_key(id))
-	spell_granted.emit()
+	spell_granted.emit(SPELL_ORGANIZATION.find_key(id))
 	
 	for child in $MarginContainer/HBoxContainer.get_children():
 		child.queue_free()

@@ -41,11 +41,13 @@ _data = {
 &"hover": SubResource("Animation_panw5")
 }
 
-[node name="CardRegion" type="Panel" unique_id=1936835415]
+[node name="CardRegion" type="Control" unique_id=202906827]
+layout_mode = 3
+anchors_preset = 0
 size_flags_horizontal = 3
 script = ExtResource("1_6qcem")
 
-[node name="CardPositioner" type="Panel" parent="." unique_id=28451589]
+[node name="CardPositioner" type="Control" parent="." unique_id=330445430]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

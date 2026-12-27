@@ -50,3 +50,6 @@ func _on_game_timer_running(state: bool) -> void:
 		star.freeze = !state
 	
 	star_release()
+
+func _on_game_timer_activate_player() -> void:
+	_on_game_timer_running(true)

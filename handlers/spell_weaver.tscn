@@ -2,11 +2,6 @@
 
 [ext_resource type="Script" uid="uid://r2vfp7nxpphp" path="res://handlers/spell_weaver.gd" id="1_yuk4a"]
 
-[sub_resource type="Gradient" id="Gradient_oqwck"]
-colors = PackedColorArray(0, 1, 0, 1, 1, 0, 0, 1)
-
-[sub_resource type="CanvasTexture" id="CanvasTexture_7isbf"]
-
 [node name="SpellWeaver" type="Node2D" unique_id=164675128]
 script = ExtResource("1_yuk4a")
 
@@ -14,8 +9,6 @@ script = ExtResource("1_yuk4a")
 position = Vector2(-1000, 0)
 points = PackedVector2Array(-161, -43, 70, -27, 89, 25)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -23,8 +16,6 @@ end_cap_mode = 2
 position = Vector2(500, 0)
 points = PackedVector2Array(-5, -131, -4, -7, -65, 55, 57, 55)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -32,18 +23,16 @@ end_cap_mode = 2
 position = Vector2(0, 500)
 points = PackedVector2Array(-199, -9, -31, -110, 113, -74, 42, 80, -15, 94)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="IdentificationBuffer" type="Timer" parent="." unique_id=1966687591]
 process_callback = 0
+wait_time = 1.5
 one_shot = true
 
 [node name="CastingDelay" type="Timer" parent="." unique_id=1218537109]
 process_callback = 0
-wait_time = 0.5
 one_shot = true
 
 [node name="other" type="Node2D" parent="." unique_id=885387422]
@@ -53,8 +42,6 @@ visible = false
 position = Vector2(-1000, 500)
 points = PackedVector2Array(134, -64, 84, -98, 51, -37, 82, 8, -174, 138, 183, 137, 100, 24)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -62,8 +49,6 @@ end_cap_mode = 2
 position = Vector2(-500, 500)
 points = PackedVector2Array(66, -166, 35, -55, -16, -37, -39, 72, 62, 70, 0, 204)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -71,8 +56,6 @@ end_cap_mode = 2
 position = Vector2(0, 1000)
 points = PackedVector2Array(-4, 251, -11, 53, -84, -121, -210, -21, -140, 101, -184, 156, -102, 285)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -80,16 +63,12 @@ end_cap_mode = 2
 position = Vector2(-500, 0)
 points = PackedVector2Array(120, 73, 87, 32, 16, -21, 1, -79, -81, -168, -30, -53, -107, -58, -159, -88)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="Gemini" type="Line2D" parent="other" unique_id=2133381543]
 points = PackedVector2Array(163, 91, 133, 37, 118, -109, -27, -129, -156, -126, -171, -44, -159, 15, -68, 31, 125, 3, 157, -173)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -97,8 +76,6 @@ end_cap_mode = 2
 position = Vector2(500, 500)
 points = PackedVector2Array(-136, -9, -205, 9, -170, 88, -80, 79, -16, -9, 46, -53, 165, -51, 73, -124, 160, 25)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -106,8 +83,6 @@ end_cap_mode = 2
 position = Vector2(-1000, 1000)
 points = PackedVector2Array(93, 256, -227, 125, -187, 32, 0, 73, 214, 92, 266, -27, 193, -17, 126, -89, 0, -23, -209, -150)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -115,8 +90,6 @@ end_cap_mode = 2
 position = Vector2(-500, 1000)
 points = PackedVector2Array(38, -132, 90, 129, 64, 193, -174, 252, -172, 186, 42, -61)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 
@@ -124,8 +97,6 @@ end_cap_mode = 2
 position = Vector2(500, 1000)
 points = PackedVector2Array(-175, -22, -229, 51, -166, 82, -196, 306, 3, 73, 111, 39, 92, 111, 29, 65)
 width = 5.0
-gradient = SubResource("Gradient_oqwck")
-texture = SubResource("CanvasTexture_7isbf")
 begin_cap_mode = 2
 end_cap_mode = 2
 

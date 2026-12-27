@@ -35,8 +35,6 @@ func _physics_process(_delta: float):
 	if direction != Vector2.ZERO and direction != hurt_direction:
 		prev_direction = direction
 	
-	health = 25
-	
 	if get_tree().get_node_count_in_group('Held_Star') > 0:
 		attack_direction = prev_direction
 		casting = true
@@ -69,7 +67,7 @@ func update_animation_parameters():
 	animation_tree.set('parameters/Walk/blend_position', prev_direction)
 	animation_tree.set('parameters/Attack/blend_position', attack_direction)
 
-func _on_spell_caster_spell_cast() -> void:
+func _on_spell_caster_spell_cast(spell: String) -> void:
 	attacking = true
 	casting = false
 
@@ -105,6 +103,9 @@ func _on_casting_buffer_timeout() -> void:
 
 func _on_game_timer_running(state: bool) -> void:
 	input_frozen = !state
+
+func _on_game_timer_activate_player() -> void:
+	input_frozen = false
 
 func _on_i_frames_timeout() -> void:
 	$Hurtbox/CollisionShape2D.set_deferred('disabled', false)

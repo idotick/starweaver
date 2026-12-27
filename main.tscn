@@ -12,9 +12,11 @@
 [ext_resource type="PackedScene" uid="uid://bqky0sxiqxa8r" path="res://gameplay/asteroid.tscn" id="6_ycdy4"]
 [ext_resource type="Script" uid="uid://kxj33u6mfex6" path="res://handlers/game_timer.gd" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://dvkob5ks0840m" path="res://gameplay/enemy.tscn" id="8_4c57u"]
+[ext_resource type="Texture2D" uid="uid://c23ejuu6ro4a0" path="res://assets/twinkling-star.png" id="8_kq58d"]
 [ext_resource type="Script" uid="uid://nmuw0m31bqfq" path="res://handlers/asteroid_spawner.gd" id="8_w48qg"]
 [ext_resource type="Texture2D" uid="uid://sotw8b3q63d2" path="res://assets/ui/healthbar.png" id="9_getpj"]
 [ext_resource type="Script" uid="uid://bkiqli85l2x1v" path="res://handlers/hp_handler.gd" id="9_kek77"]
+[ext_resource type="Script" uid="uid://cqjpvdr1d6d30" path="res://gameplay/guide.gd" id="9_seu75"]
 [ext_resource type="Texture2D" uid="uid://bhx638qf6tbpk" path="res://assets/ui/healthbar-progress.png" id="10_ryguw"]
 [ext_resource type="Texture2D" uid="uid://caiotkspx3200" path="res://assets/enemies/enemy1.png" id="12_vivmo"]
 [ext_resource type="Texture2D" uid="uid://buwda6pyejc2l" path="res://assets/enemies/enemy2.png" id="12_w48qg"]
@@ -89,6 +91,74 @@ _data = {
 &"RESET": SubResource("Animation_ryguw"),
 &"default": SubResource("Animation_d13ii")
 }
+
+[sub_resource type="Gradient" id="Gradient_kq58d"]
+offsets = PackedFloat32Array(0, 0.5951087, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jxb28"]
+gradient = SubResource("Gradient_kq58d")
+width = 1152
+height = 648
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htxhm"]
+atlas = ExtResource("8_kq58d")
+region = Rect2(0, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq2sk"]
+atlas = ExtResource("8_kq58d")
+region = Rect2(15, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k2k6"]
+atlas = ExtResource("8_kq58d")
+region = Rect2(30, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rl1p"]
+atlas = ExtResource("8_kq58d")
+region = Rect2(45, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ok6jj"]
+atlas = ExtResource("8_kq58d")
+region = Rect2(60, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_facbu"]
+atlas = ExtResource("8_kq58d")
+region = Rect2(75, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1qrp"]
+atlas = ExtResource("8_kq58d")
+region = Rect2(90, 0, 15, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_710pl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htxhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jq2sk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k2k6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rl1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ok6jj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_facbu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1qrp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vivmo"]
 size = Vector2(32, 38)
@@ -202,7 +272,7 @@ script = ExtResource("2_0xm2m")
 [node name="SpellCaster" parent="World" unique_id=828183375 instance=ExtResource("5_5vw27")]
 
 [node name="Star1" parent="World" unique_id=1953396322 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
-position = Vector2(50, 0)
+position = Vector2(100, 0)
 player = NodePath("../Player")
 
 [node name="Star2" parent="World" unique_id=516460988 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
@@ -210,7 +280,7 @@ position = Vector2(50, 50)
 player = NodePath("../Player")
 
 [node name="Star3" parent="World" unique_id=1823694317 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
-position = Vector2(0, 50)
+position = Vector2(0, 100)
 player = NodePath("../Player")
 
 [node name="Star4" parent="World" unique_id=788055721 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
@@ -218,7 +288,7 @@ position = Vector2(-50, 50)
 player = NodePath("../Player")
 
 [node name="Star5" parent="World" unique_id=659749785 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
-position = Vector2(-50, 0)
+position = Vector2(-100, 0)
 player = NodePath("../Player")
 
 [node name="Star6" parent="World" unique_id=1035906742 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
@@ -226,7 +296,7 @@ position = Vector2(-50, -50)
 player = NodePath("../Player")
 
 [node name="Star7" parent="World" unique_id=1553711639 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
-position = Vector2(0, -50)
+position = Vector2(0, -100)
 player = NodePath("../Player")
 
 [node name="Star8" parent="World" unique_id=705683762 node_paths=PackedStringArray("player") instance=ExtResource("4_1bvp3")]
@@ -247,6 +317,10 @@ remote_path = NodePath("../../Camera")
 [node name="RemoteTransform2D2" type="RemoteTransform2D" parent="World/Player" unique_id=747384733]
 remote_path = NodePath("../../SpellCaster")
 
+[node name="RemoteTransform2D3" type="RemoteTransform2D" parent="World/Player" unique_id=1536511173]
+remote_path = NodePath("../../../UI/Tutorial/Positioner/Guide")
+use_global_coordinates = false
+
 [node name="CanvasModulate" type="CanvasModulate" parent="World" unique_id=228254540]
 color = Color(0, 0, 0, 1)
 
@@ -266,8 +340,6 @@ libraries/ = SubResource("AnimationLibrary_1u8w0")
 autoplay = &"default"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=777586144]
-
-[node name="CardSelector" parent="UI" unique_id=464233884 instance=ExtResource("18_074og")]
 
 [node name="HP" type="TextureProgressBar" parent="UI" unique_id=500646792]
 offset_right = 112.0
@@ -307,6 +379,92 @@ offset_transform_position_ratio = Vector2(-0.05, 0.5)
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 2
 clip_text = true
+
+[node name="Tutorial" type="Control" parent="UI" unique_id=42414647]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/Tutorial" unique_id=1852185899]
+visible = false
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = SubResource("GradientTexture2D_jxb28")
+
+[node name="Label" type="Label" parent="UI/Tutorial" unique_id=484390879]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -6.5
+offset_right = 20.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 10)
+theme_override_font_sizes/font_size = 32
+text = "Copy the constellation to harness its power"
+
+[node name="Positioner" type="Control" parent="UI/Tutorial" unique_id=1564920986]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.5, 0.5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/Tutorial/Positioner" unique_id=806055472]
+visible = false
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_710pl")
+autoplay = "default"
+
+[node name="Guide" type="Node2D" parent="UI/Tutorial/Positioner" unique_id=1206133563 node_paths=PackedStringArray("node_sprite")]
+modulate = Color(1, 1, 1, 0.18039216)
+script = ExtResource("9_seu75")
+node_sprite = NodePath("../AnimatedSprite2D")
+
+[node name="Aries" type="Line2D" parent="UI/Tutorial/Positioner/Guide" unique_id=1079781110]
+visible = false
+points = PackedVector2Array(-161, -43, 70, -27, 89, 25)
+width = 5.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Cancer" type="Line2D" parent="UI/Tutorial/Positioner/Guide" unique_id=1903756217]
+visible = false
+points = PackedVector2Array(-5, -131, -4, -7, -65, 55, 57, 55)
+width = 5.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Libra" type="Line2D" parent="UI/Tutorial/Positioner/Guide" unique_id=2103443479]
+visible = false
+points = PackedVector2Array(-199, -9, -31, -110, 113, -74, 42, 80, -15, 94)
+width = 5.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="CardSelector" parent="UI" unique_id=464233884 instance=ExtResource("18_074og")]
 
 [node name="Handlers" type="Node2D" parent="." unique_id=531844331]
 
@@ -589,12 +747,14 @@ script = ExtResource("9_kek77")
 [connection signal="casted_spell" from="World/SpellWeaver" to="Handlers/StarHandler" method="_on_spell_weaver_casted_spell"]
 [connection signal="released_spell" from="World/SpellWeaver" to="Handlers/StarHandler" method="star_release"]
 [connection signal="spell_cast" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_cast"]
+[connection signal="spell_cast" from="World/SpellCaster" to="Handlers/GameTimer" method="_on_spell_caster_spell_cast"]
 [connection signal="spell_complete" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_complete"]
 [connection signal="hp_changed" from="World/Player" to="Handlers/HPHandler" method="_on_player_hp_changed"]
 [connection signal="last_card" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_last_card"]
 [connection signal="spell_granted" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_spell_granted"]
 [connection signal="ability_select" from="Handlers/GameTimer" to="UI/CardSelector" method="_on_game_timer_ability_select"]
-[connection signal="timer_running" from="Handlers/GameTimer" to="World" method="_on_game_timer_running"]
+[connection signal="activate_player" from="Handlers/GameTimer" to="World" method="_on_game_timer_activate_player"]
+[connection signal="activate_player" from="Handlers/GameTimer" to="Handlers/StarHandler" method="_on_game_timer_activate_player"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="World/Player" method="_on_game_timer_running"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/StarHandler" method="_on_game_timer_running"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/AsteroidSpawner" method="_on_game_timer_running"]
