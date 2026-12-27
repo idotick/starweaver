@@ -12,6 +12,10 @@ signal spell_complete
 @onready var libra_on_cooldown := false
 @onready var body_in_aoe : Array[RigidBody2D]
 
+func _ready() -> void:
+	for child in get_children():
+		child.hide()
+
 func _on_spell_weaver_casted_spell(spells: Array[Line2D]) -> void:
 	for spell in spells:
 		spell_cast.emit()

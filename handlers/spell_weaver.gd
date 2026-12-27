@@ -1,5 +1,6 @@
 extends Node2D
 
+signal released_spell
 signal casted_spell(spells: Array[Line2D])
 
 const ACCURACY = 0.50
@@ -9,11 +10,15 @@ const ACCURACY = 0.50
 @onready var points : Array[Vector2]
 
 @onready var true_matches : Array[Line2D] = []
+@onready var to_cast : Array[Line2D] = []
 
 func _ready() -> void:
 	for child in get_children():
 		if child is Line2D:
 			constellations.append(child)
+		
+		if child is Node2D:
+			child.hide()
 
 func _draw():
 	if len(points) > 1:
@@ -56,11 +61,12 @@ func _on_star_handler_cast_spell(stars: Array[RigidBody2D]) -> void:
 	
 	get_tree().call_group('Star', 'cast')
 	queue_redraw()
-	get_tree().current_scene.get_node('UI/Label').set_text(str(true_matches))
+	get_tree().current_scene.get_node('UI/Label').set_text(get_matches_str())
 
 func _on_star_handler_clear_spell() -> void:
 	tentative_points.clear()
 	points.clear()
+	to_cast.clear()
 	true_matches.clear()
 	queue_redraw()
 
@@ -83,11 +89,33 @@ func _on_star_handler_identify_spell(stars: Array[RigidBody2D]) -> void:
 		
 		true_matches.append(c)
 	
-	if true_matches.size() > 0:
+	to_cast = get_unlocked_spells(true_matches)
+	
+	if to_cast.size() > 0:
 		$CastingDelay.start()
 	else:
+		$IdentificationBuffer.start()
 		tentative_points.clear()
 
+func get_matches_str():
+	var str_matches : Array[String]
+	
+	for matches in get_unlocked_spells(true_matches):
+		str_matches.append(matches.name) 
+	
+	return str(str_matches)
+
+func get_unlocked_spells(spells: Array[Line2D]) -> Array[Line2D]:
+	var unlocked : Array[Line2D] = []
+	for spell in spells:
+		if !(Globals.unlocked_skills.has(spell.name)):
+			continue
+		unlocked.append(spell)
+	return unlocked
+
 func _on_casting_delay_timeout() -> void:
-	if true_matches.size() > 0:
-		casted_spell.emit(true_matches)
+	casted_spell.emit(to_cast)
+
+func _on_identification_buffer_timeout() -> void:
+	if to_cast.size() <= 0:
+		released_spell.emit()

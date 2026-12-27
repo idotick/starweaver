@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://buwda6pyejc2l" path="res://assets/enemies/enemy2.png" id="12_w48qg"]
 [ext_resource type="AudioStream" uid="uid://sxdtflxnjp1k" path="res://assets/sfx/enemy/wisp.mp3" id="13_yaehf"]
 [ext_resource type="Texture2D" uid="uid://djoxgldgka7nw" path="res://assets/enemies/enemy3.png" id="14_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://dhmjglh5fo1l" path="res://gameplay/card_selector.tscn" id="18_074og"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vivmo"]
 size = Vector2(32, 38)
@@ -151,7 +152,53 @@ remote_path = NodePath("../../Camera")
 [node name="RemoteTransform2D2" type="RemoteTransform2D" parent="World/Player" unique_id=747384733]
 remote_path = NodePath("../../SpellCaster")
 
+[node name="ScreenFX" type="CanvasLayer" parent="." unique_id=783333300]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=777586144]
+
+[node name="CardSelector" parent="UI" unique_id=464233884 instance=ExtResource("18_074og")]
+
+[node name="Time" type="Label" parent="UI" unique_id=1188721594]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -21.0
+offset_right = 21.0
+offset_bottom = 23.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 0.5)
+theme_override_font_sizes/font_size = 32
+text = "10:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HP" type="Label" parent="UI" unique_id=698380518]
+offset_right = 42.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 32
+text = "100"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="UI" unique_id=1649666032]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -395.0
+offset_bottom = 13.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.05, 0.5)
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 2
+clip_text = true
+
 [node name="Handlers" type="Node2D" parent="." unique_id=531844331]
+
+[node name="GameTimer" type="Node2D" parent="Handlers" unique_id=2049435740]
+script = ExtResource("7_272bh")
 
 [node name="StarHandler" type="Node2D" parent="Handlers" unique_id=1829525717]
 script = ExtResource("6_7mycd")
@@ -171,7 +218,6 @@ z_index = 7
 [node name="Timer" type="Timer" parent="Handlers/AsteroidSpawner" unique_id=1538380739]
 process_callback = 0
 wait_time = 0.1
-autostart = true
 
 [node name="MobSpawner" type="Node2D" parent="Handlers" unique_id=551154189]
 script = ExtResource("6_272bh")
@@ -299,57 +345,28 @@ show_percentage = false
 [node name="Timer" type="Timer" parent="Handlers/MobSpawner" unique_id=1297504010]
 process_callback = 0
 wait_time = 3.0
-autostart = true
-
-[node name="GameTimer" type="Node2D" parent="Handlers" unique_id=2049435740]
-script = ExtResource("7_272bh")
 
 [node name="HPHandler" type="Node2D" parent="Handlers" unique_id=196423994]
 script = ExtResource("9_kek77")
 
-[node name="ScreenFX" type="CanvasLayer" parent="." unique_id=783333300]
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=777586144]
-
-[node name="Label" type="Label" parent="UI" unique_id=1486187730]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -42.0
-offset_bottom = 23.0
-grow_horizontal = 0
-offset_transform_enabled = true
-
-[node name="Time" type="Label" parent="UI" unique_id=1188721594]
-offset_right = 42.0
-offset_bottom = 23.0
-offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(0.5, 0.5)
-text = "10:00"
-
-[node name="HP" type="Label" parent="UI" unique_id=698380518]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -21.0
-offset_right = 21.0
-offset_bottom = 23.0
-grow_horizontal = 2
-offset_transform_enabled = true
-offset_transform_position_ratio = Vector2(0, 0.5)
-text = "100"
-horizontal_alignment = 1
-
 [connection signal="casted_spell" from="World/SpellWeaver" to="World/SpellCaster" method="_on_spell_weaver_casted_spell"]
 [connection signal="casted_spell" from="World/SpellWeaver" to="Handlers/StarHandler" method="_on_spell_weaver_casted_spell"]
+[connection signal="released_spell" from="World/SpellWeaver" to="Handlers/StarHandler" method="star_release"]
 [connection signal="spell_cast" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_cast"]
 [connection signal="spell_complete" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_complete"]
 [connection signal="hp_changed" from="World/Player" to="Handlers/HPHandler" method="_on_player_hp_changed"]
+[connection signal="spell_granted" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_spell_granted"]
+[connection signal="timer_running" from="Handlers/GameTimer" to="World/Player" method="_on_game_timer_running"]
+[connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/StarHandler" method="_on_game_timer_running"]
+[connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/AsteroidSpawner" method="_on_game_timer_running"]
+[connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/MobSpawner" method="_on_game_timer_running"]
+[connection signal="tutorial_start" from="Handlers/GameTimer" to="UI/CardSelector" method="_on_game_timer_tutorial_start"]
 [connection signal="cast_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_cast_spell"]
 [connection signal="cast_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_cast_spell"]
 [connection signal="clear_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_clear_spell"]
 [connection signal="finish_spell" from="Handlers/StarHandler" to="World/Camera" method="_on_star_handler_finish_spell"]
 [connection signal="identify_spell" from="Handlers/StarHandler" to="World/SpellWeaver" method="_on_star_handler_identify_spell"]
 [connection signal="timeout" from="Handlers/StarHandler/SpellBuffer" to="Handlers/StarHandler" method="star_release"]
+[connection signal="timeout" from="Handlers/StarHandler/SpellBuffer" to="Handlers/StarHandler" method="end_camera_shake"]
 [connection signal="timeout" from="Handlers/AsteroidSpawner/Timer" to="Handlers/AsteroidSpawner" method="_on_asteroid_timer_timeout"]
 [connection signal="timeout" from="Handlers/MobSpawner/Timer" to="Handlers/MobSpawner" method="_on_timer_timeout"]

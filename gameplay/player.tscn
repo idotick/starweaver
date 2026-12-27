@@ -811,6 +811,11 @@ switch_mode = 2
 advance_mode = 2
 advance_condition = &"is_attacking"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b2a7g"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"is_casting"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_jxb28"]
 states/Attack/node = SubResource("AnimationNodeBlendSpace2D_b2a7g")
 states/Attack/position = Vector2(361.83783, -72.66757)
@@ -824,7 +829,7 @@ states/Idle/node = SubResource("AnimationNodeBlendSpace2D_1g4q3")
 states/Idle/position = Vector2(362, 100)
 states/Walk/node = SubResource("AnimationNodeBlendSpace2D_ahgmm")
 states/Walk/position = Vector2(587.3333, 99.950615)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_s0fd6"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_0qvvg"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jnkla"), "Idle", "Cast", SubResource("AnimationNodeStateMachineTransition_vuvcc"), "Walk", "Cast", SubResource("AnimationNodeStateMachineTransition_l1csw"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_07ejr"), "Attack", "Walk", SubResource("AnimationNodeStateMachineTransition_he3mg"), "Cast", "Attack", SubResource("AnimationNodeStateMachineTransition_8pc20"), "Cast", "Idle", SubResource("AnimationNodeStateMachineTransition_ysoui"), "Cast", "Walk", SubResource("AnimationNodeStateMachineTransition_jriu6"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_wfdkp"), "Walk", "Attack", SubResource("AnimationNodeStateMachineTransition_dxbr5"), "Cast", "Hurt", SubResource("AnimationNodeStateMachineTransition_lb7f8"), "Walk", "Hurt", SubResource("AnimationNodeStateMachineTransition_1uyya"), "Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_qaaio"), "Hurt", "Die", SubResource("AnimationNodeStateMachineTransition_sjyi7"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_0bayx"), "Hurt", "Walk", SubResource("AnimationNodeStateMachineTransition_ua3nb"), "Cast", "Die", SubResource("AnimationNodeStateMachineTransition_iqb12"), "Walk", "Die", SubResource("AnimationNodeStateMachineTransition_1xfx0"), "Idle", "Die", SubResource("AnimationNodeStateMachineTransition_ob5am"), "Hurt", "Cast", SubResource("AnimationNodeStateMachineTransition_budjd"), "Attack", "Hurt", SubResource("AnimationNodeStateMachineTransition_86eyr"), "Hurt", "Attack", SubResource("AnimationNodeStateMachineTransition_2wuqc")]
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_s0fd6"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_0qvvg"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_jnkla"), "Idle", "Cast", SubResource("AnimationNodeStateMachineTransition_vuvcc"), "Walk", "Cast", SubResource("AnimationNodeStateMachineTransition_l1csw"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_07ejr"), "Attack", "Walk", SubResource("AnimationNodeStateMachineTransition_he3mg"), "Cast", "Attack", SubResource("AnimationNodeStateMachineTransition_8pc20"), "Cast", "Idle", SubResource("AnimationNodeStateMachineTransition_ysoui"), "Cast", "Walk", SubResource("AnimationNodeStateMachineTransition_jriu6"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_wfdkp"), "Walk", "Attack", SubResource("AnimationNodeStateMachineTransition_dxbr5"), "Cast", "Hurt", SubResource("AnimationNodeStateMachineTransition_lb7f8"), "Walk", "Hurt", SubResource("AnimationNodeStateMachineTransition_1uyya"), "Idle", "Hurt", SubResource("AnimationNodeStateMachineTransition_qaaio"), "Hurt", "Die", SubResource("AnimationNodeStateMachineTransition_sjyi7"), "Hurt", "Idle", SubResource("AnimationNodeStateMachineTransition_0bayx"), "Hurt", "Walk", SubResource("AnimationNodeStateMachineTransition_ua3nb"), "Cast", "Die", SubResource("AnimationNodeStateMachineTransition_iqb12"), "Walk", "Die", SubResource("AnimationNodeStateMachineTransition_1xfx0"), "Idle", "Die", SubResource("AnimationNodeStateMachineTransition_ob5am"), "Hurt", "Cast", SubResource("AnimationNodeStateMachineTransition_budjd"), "Attack", "Hurt", SubResource("AnimationNodeStateMachineTransition_86eyr"), "Hurt", "Attack", SubResource("AnimationNodeStateMachineTransition_2wuqc"), "Attack", "Cast", SubResource("AnimationNodeStateMachineTransition_b2a7g")]
 graph_offset = Vector2(18.937447, -106)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8pc20"]
@@ -876,6 +881,12 @@ collision_mask = 4
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_8pc20")
 
+[node name="CastingBuffer" type="Timer" parent="." unique_id=2079555295]
+process_callback = 0
+wait_time = 2.0
+one_shot = true
+
 [connection signal="hp_changed" from="." to="." method="_on_hp_changed"]
 [connection signal="animation_finished" from="AnimationTree" to="." method="_on_animation_tree_animation_finished"]
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
+[connection signal="timeout" from="CastingBuffer" to="." method="_on_casting_buffer_timeout"]

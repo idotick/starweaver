@@ -43,3 +43,10 @@ func _on_spell_weaver_casted_spell(spells: Array[Line2D]) -> void:
 
 func end_camera_shake():
 	finish_spell.emit()
+
+func _on_game_timer_running(state: bool) -> void:
+	var stars = get_tree().get_nodes_in_group("Star")
+	
+	for star in stars:
+		star.sleeping = !state
+		star.freeze = !state

@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="starweaver"
-run/main_scene="uid://d3ugxfsuaeu7y"
+run/main_scene="uid://caxd3g84mw2jv"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://o2uprwja3idn"
 
 [autoload]
 
 SoundManager="*uid://d3guio8l6t877"
+Globals="*uid://jrbic2iine3i"
 
 [display]
 
@@ -29,6 +30,10 @@ window/stretch/aspect="expand"
 Star=""
 Held_Star=""
 Enemy=""
+
+[gui]
+
+theme/custom_font="uid://b31eh8y21xv43"
 
 [input]
 

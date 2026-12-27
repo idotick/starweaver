@@ -22,7 +22,7 @@ const SPEED = 150.0
 @onready var attacking := false
 @onready var hurting := false
 @onready var dead := false
-@onready var input_frozen := false
+@onready var input_frozen := true
 
 func _physics_process(_delta: float):
 	if input_frozen:
@@ -37,6 +37,8 @@ func _physics_process(_delta: float):
 	if get_tree().get_node_count_in_group('Held_Star') > 0:
 		attack_direction = prev_direction
 		casting = true
+	else:
+		$CastingBuffer.start()
 	
 	if Input.is_action_just_pressed('uncast'):
 		casting = false
@@ -67,25 +69,19 @@ func update_animation_parameters():
 func _on_spell_caster_spell_cast() -> void:
 	attacking = true
 	casting = false
-	update_animation_parameters()
 
 func _on_spell_caster_spell_complete() -> void:
 	attacking = false
-	await get_tree().create_timer(0.1).timeout
-	update_animation_parameters()
+	#update_animation_parameters()
 
 func _on_hurtbox_body_entered(body: Node2D) -> void:
 	hurting = true
 	health -= body.damage
-	
-	update_animation_parameters()
 
 func _on_hp_changed(hp: int) -> void:
 	if health <= 0:
 		dead = true
 		killed.emit()
-	
-	update_animation_parameters()
 
 func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 	if anim_name.begins_with('hurt'):
@@ -93,5 +89,9 @@ func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
 	
 	if anim_name.begins_with('die'):
 		input_frozen = true
-	
-	update_animation_parameters()
+
+func _on_casting_buffer_timeout() -> void:
+	casting = false
+
+func _on_game_timer_running(state: bool) -> void:
+	input_frozen = !state

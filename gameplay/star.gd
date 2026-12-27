@@ -63,6 +63,7 @@ func cast():
 	$CastParticles.emitting = true
 
 func release():
+	$AnimationPlayer.play('flash')
 	self.set_collision_mask_value(2, true)
 	$CollisionTimer.start()
 	
@@ -78,3 +79,6 @@ func _on_collision_timer_timeout() -> void:
 
 func _on_cpu_particles_2d_finished() -> void:
 	casted.emit()
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	$AnimationPlayer.play("twinkle")

@@ -51,3 +51,8 @@ func _on_timer_timeout():
 	world.add_child(enemy)
 	enemy.show()
 	$Timer.wait_time = RNG.randf_range(0.1, 5)
+
+
+func _on_game_timer_running(running: bool) -> void:
+	if running:
+		$Timer.start()

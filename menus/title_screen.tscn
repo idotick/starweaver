@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://caxd3g84mw2jv"]
+
+[ext_resource type="Script" uid="uid://ua8awonvvpnc" path="res://menus/title_screen.gd" id="1_dpr3f"]
+[ext_resource type="Texture2D" uid="uid://dojst4mygc17f" path="res://assets/statics/starweaver-main.png" id="1_m4alt"]
+[ext_resource type="Texture2D" uid="uid://wgc4bvxs8rbn" path="res://assets/statics/starweaver-title.png" id="2_i63b8"]
+
+[node name="TitleScreen" type="Control" unique_id=1194140132]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dpr3f")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=311352321]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_m4alt")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1222792130]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -171.0
+offset_right = 171.0
+offset_bottom = 34.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, 5)
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("2_i63b8")
+stretch_mode = 4
+
+[node name="PlayButton" type="Button" parent="." unique_id=1626320719]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -35.0
+offset_right = 200.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 32
+action_mode = 0
+text = "Play"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

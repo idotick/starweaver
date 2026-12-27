@@ -20,3 +20,7 @@ func _on_star_handler_cast_spell(stars: Array[RigidBody2D]) -> void:
 
 func _on_star_handler_finish_spell() -> void:
 	to_shake = false
+
+
+func _on_game_timer_timer_running() -> void:
+	pass # Replace with function body.

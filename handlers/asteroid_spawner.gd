@@ -44,3 +44,7 @@ func _on_asteroid_timer_timeout() -> void:
 	world.add_child(asteroid)
 	asteroid.show()
 	$Timer.wait_time = RNG.randf_range(0.1, 2)
+
+func _on_game_timer_running(running: bool) -> void:
+	if running:
+		$Timer.start()
