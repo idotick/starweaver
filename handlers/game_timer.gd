@@ -13,7 +13,7 @@ signal timer_running(state: bool)
 		return time_running
 
 @onready var allow_unlocks := true
-@onready var UI : Label = get_tree().current_scene.get_node('UI/Time')
+@onready var time : Label = get_tree().current_scene.get_node('UI/HUD/Time')
 @onready var tutorial : Control = get_tree().current_scene.get_node('UI/Tutorial')
 @onready var guide : Node2D = tutorial.get_node('Positioner/Guide')
 @onready var runtime : float
@@ -26,7 +26,7 @@ func _ready() -> void:
 		time_running = true
 		return
 	
-	UI.text = '00:00'
+	time.text = '00:00'
 	tutorial_start.emit()
 
 func _physics_process(delta: float) -> void:
@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	runtime += delta
-	UI.text = '%02d:%02d' % [get_minutes(), get_seconds()]
+	time.text = '%02d:%02d' % [get_minutes(), get_seconds()]
 
 func get_runtime() -> float:
 	return runtime

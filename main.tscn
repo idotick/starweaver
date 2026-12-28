@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://sotw8b3q63d2" path="res://assets/ui/healthbar.png" id="9_getpj"]
 [ext_resource type="Script" uid="uid://bkiqli85l2x1v" path="res://handlers/hp_handler.gd" id="9_kek77"]
 [ext_resource type="Script" uid="uid://cqjpvdr1d6d30" path="res://gameplay/guide.gd" id="9_seu75"]
+[ext_resource type="Texture2D" uid="uid://h1b40quoqw6s" path="res://assets/ui/zodiac-constellations-gui-icons.png" id="10_htxhm"]
 [ext_resource type="Texture2D" uid="uid://bhx638qf6tbpk" path="res://assets/ui/healthbar-progress.png" id="10_ryguw"]
 [ext_resource type="Texture2D" uid="uid://caiotkspx3200" path="res://assets/enemies/enemy1.png" id="12_vivmo"]
 [ext_resource type="Texture2D" uid="uid://buwda6pyejc2l" path="res://assets/enemies/enemy2.png" id="12_w48qg"]
@@ -30,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://bwa18gce0k6vl" path="res://gameplay/multistage_enemy.tscn" id="24_xuqvo"]
 [ext_resource type="Texture2D" uid="uid://c74c24ydlwga3" path="res://assets/enemies/enemy4.png" id="25_qsp4k"]
 [ext_resource type="Texture2D" uid="uid://bi4grv1gj5jbr" path="res://assets/enemies/enemy4.5.png" id="26_kq58d"]
+[ext_resource type="Script" uid="uid://dce1h7thwoj10" path="res://handlers/skill_handler.gd" id="31_seu75"]
 
 [sub_resource type="Gradient" id="Gradient_8pc20"]
 offsets = PackedFloat32Array(0, 0.2853261, 0.6168478)
@@ -70,7 +72,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_d13ii"]
 resource_name = "default"
-length = 1.5330000000000001
+length = 1.533
 loop_mode = 1
 step = 0.16666667
 tracks/0/type = "value"
@@ -341,7 +343,15 @@ autoplay = &"default"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=777586144]
 
-[node name="HP" type="TextureProgressBar" parent="UI" unique_id=500646792]
+[node name="HUD" type="Control" parent="UI" unique_id=333010544]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 125.0
+grow_horizontal = 2
+
+[node name="HP" type="TextureProgressBar" parent="UI/HUD" unique_id=500646792]
+layout_mode = 0
 offset_right = 112.0
 offset_bottom = 48.0
 scale = Vector2(2, 2)
@@ -352,13 +362,66 @@ texture_under = ExtResource("9_getpj")
 texture_progress = ExtResource("10_ryguw")
 texture_progress_offset = Vector2(47, 27)
 
-[node name="Time" type="Label" parent="UI" unique_id=1188721594]
+[node name="Ability" type="HBoxContainer" parent="UI/HUD" unique_id=617745138]
+custom_minimum_size = Vector2(275, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.35, 0.75)
+
+[node name="Control" type="Control" parent="UI/HUD/Ability" unique_id=1787601549]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/HUD/Ability/Control" unique_id=270116284]
+scale = Vector2(2, 2)
+texture = ExtResource("10_htxhm")
+hframes = 6
+
+[node name="Control2" type="Control" parent="UI/HUD/Ability" unique_id=1433113804]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/HUD/Ability/Control2" unique_id=2078641627]
+scale = Vector2(2, 2)
+texture = ExtResource("10_htxhm")
+hframes = 6
+
+[node name="Control3" type="Control" parent="UI/HUD/Ability" unique_id=786093565]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/HUD/Ability/Control3" unique_id=1026672822]
+scale = Vector2(2, 2)
+texture = ExtResource("10_htxhm")
+hframes = 6
+
+[node name="Control4" type="Control" parent="UI/HUD/Ability" unique_id=65754683]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/HUD/Ability/Control4" unique_id=985872199]
+scale = Vector2(2, 2)
+texture = ExtResource("10_htxhm")
+hframes = 6
+
+[node name="Time" type="Label" parent="UI/HUD" unique_id=1188721594]
+layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -21.0
-offset_right = 21.0
-offset_bottom = 23.0
+offset_left = -39.0
+offset_right = 39.0
+offset_bottom = 38.0
 grow_horizontal = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(0, 1)
@@ -367,12 +430,14 @@ text = "10:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label" type="Label" parent="UI" unique_id=1649666032]
+[node name="Label" type="Label" parent="UI/HUD" unique_id=1649666032]
+visible = false
+layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -395.0
-offset_bottom = 13.0
+offset_bottom = 26.0
 grow_horizontal = 0
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.05, 0.5)
@@ -473,7 +538,6 @@ script = ExtResource("7_272bh")
 
 [node name="AbilityTimer" type="Timer" parent="Handlers/GameTimer" unique_id=1037411133]
 process_callback = 0
-wait_time = 120.0
 one_shot = true
 
 [node name="StarHandler" type="Node2D" parent="Handlers" unique_id=1829525717]
@@ -743,15 +807,21 @@ wait_time = 3.0
 [node name="HPHandler" type="Node2D" parent="Handlers" unique_id=196423994]
 script = ExtResource("9_kek77")
 
+[node name="SkillHandler" type="Node2D" parent="Handlers" unique_id=1709567821]
+script = ExtResource("31_seu75")
+
 [connection signal="casted_spell" from="World/SpellWeaver" to="World/SpellCaster" method="_on_spell_weaver_casted_spell"]
 [connection signal="casted_spell" from="World/SpellWeaver" to="Handlers/StarHandler" method="_on_spell_weaver_casted_spell"]
 [connection signal="released_spell" from="World/SpellWeaver" to="Handlers/StarHandler" method="star_release"]
+[connection signal="cooldown_done" from="World/SpellCaster" to="Handlers/SkillHandler" method="_on_spell_caster_cooldown_done"]
+[connection signal="released_spells" from="World/SpellCaster" to="Handlers/SkillHandler" method="_on_spell_caster_released_spells"]
 [connection signal="spell_cast" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_cast"]
 [connection signal="spell_cast" from="World/SpellCaster" to="Handlers/GameTimer" method="_on_spell_caster_spell_cast"]
 [connection signal="spell_complete" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_complete"]
 [connection signal="hp_changed" from="World/Player" to="Handlers/HPHandler" method="_on_player_hp_changed"]
 [connection signal="last_card" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_last_card"]
 [connection signal="spell_granted" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_spell_granted"]
+[connection signal="spell_granted" from="UI/CardSelector" to="Handlers/SkillHandler" method="_on_card_selector_spell_granted"]
 [connection signal="ability_select" from="Handlers/GameTimer" to="UI/CardSelector" method="_on_game_timer_ability_select"]
 [connection signal="activate_player" from="Handlers/GameTimer" to="World" method="_on_game_timer_activate_player"]
 [connection signal="activate_player" from="Handlers/GameTimer" to="Handlers/StarHandler" method="_on_game_timer_activate_player"]

@@ -61,7 +61,6 @@ func _on_star_handler_cast_spell(stars: Array[RigidBody2D]) -> void:
 	
 	get_tree().call_group('Star', 'cast')
 	queue_redraw()
-	get_tree().current_scene.get_node('UI/Label').set_text(get_matches_str())
 
 func _on_star_handler_clear_spell() -> void:
 	tentative_points.clear()

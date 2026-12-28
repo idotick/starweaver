@@ -5,14 +5,6 @@ signal last_card
 
 const CARD = preload("res://gameplay/card_region.tscn")
 const MAX_SELECTION := 3
-const SPELL_ORGANIZATION : Dictionary[String, int] = {
-	'Aries': 0,
-	'Cancer': 2,
-	'Leo': 1,
-	'Virgo': 3,
-	'Libra': 4,
-	'Aquarius': 5,
-}
 
 @onready var spell_weaver : Node2D = get_tree().current_scene.get_node('World/SpellWeaver')
 
@@ -51,7 +43,7 @@ func set_selection(choices: Array[String]):
 	for choice in choices:
 		var card := CARD.instantiate()
 		
-		card.set_id(SPELL_ORGANIZATION[choice])
+		card.set_id(Globals.SPELL_ORGANIZATION[choice])
 		card.card_chosen.connect(grant_spell)
 		
 		$MarginContainer/HBoxContainer.add_child(card)
@@ -59,8 +51,8 @@ func set_selection(choices: Array[String]):
 	show()
 
 func grant_spell(id: int):
-	Globals.unlocked_skills.append(SPELL_ORGANIZATION.find_key(id))
-	spell_granted.emit(SPELL_ORGANIZATION.find_key(id))
+	Globals.unlocked_skills.append(Globals.SPELL_ORGANIZATION.find_key(id))
+	spell_granted.emit(Globals.SPELL_ORGANIZATION.find_key(id))
 	
 	for child in $MarginContainer/HBoxContainer.get_children():
 		child.queue_free()
