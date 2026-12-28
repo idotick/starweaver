@@ -13,11 +13,6 @@
 [ext_resource type="AudioStream" uid="uid://ia8dc3h7iaib" path="res://assets/music/starweaver-ost-reverie.wav" id="11_6utsq"]
 [ext_resource type="AudioStream" uid="uid://b7gx04ieli2f0" path="res://assets/music/starweaver-ost-retrograde.mp3" id="12_di28j"]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mq7e2"]
-streams_count = 2
-stream_0/stream = ExtResource("11_6utsq")
-stream_1/stream = ExtResource("12_di28j")
-
 [node name="SoundManager" type="Node" unique_id=1215075395]
 script = ExtResource("1_yeelf")
 
@@ -57,13 +52,18 @@ volume_db = 10.0
 stream = ExtResource("10_6utsq")
 volume_db = -20.0
 
-[node name="GameMusic" type="AudioStreamPlayer" parent="." unique_id=921930457]
-stream = SubResource("AudioStreamRandomizer_mq7e2")
+[node name="GameMusic1" type="AudioStreamPlayer" parent="." unique_id=921930457]
+stream = ExtResource("11_6utsq")
 volume_db = -20.0
+
+[node name="GameMusic2" type="AudioStreamPlayer" parent="." unique_id=396783644]
+stream = ExtResource("12_di28j")
+volume_db = -5.0
 
 [node name="MusicDelay" type="Timer" parent="." unique_id=1966439088]
 one_shot = true
 
 [connection signal="finished" from="TitleMusic" to="." method="on_music_finished"]
-[connection signal="finished" from="GameMusic" to="." method="on_music_finished"]
+[connection signal="finished" from="GameMusic1" to="." method="on_music_finished"]
+[connection signal="finished" from="GameMusic2" to="." method="on_music_finished"]
 [connection signal="timeout" from="MusicDelay" to="." method="_on_music_delay_timeout"]

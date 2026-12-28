@@ -1,7 +1,7 @@
 extends Node2D
 
 func _ready() -> void:
-	SoundManager.play('game_music')
+	SoundManager.play(['game_music1', 'game_music2'].pick_random())
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 func _set_state(running: bool) -> void:

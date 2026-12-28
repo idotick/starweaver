@@ -9,6 +9,9 @@ radius = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_ts24s"]
 radius = 32.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_jq2sk"]
+light_mode = 1
+
 [sub_resource type="Animation" id="Animation_wqgga"]
 length = 0.001
 tracks/0/type = "value"
@@ -90,6 +93,9 @@ _data = {
 &"twinkle": SubResource("Animation_fsnjx")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4k2k6"]
+light_mode = 1
+
 [sub_resource type="Curve" id="Curve_wqgga"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -122,6 +128,7 @@ shape = SubResource("CircleShape2D_ts24s")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164504622]
 modulate = Color(1, 1, 1, 0.78431374)
 clip_children = 2
+material = SubResource("CanvasItemMaterial_jq2sk")
 scale = Vector2(2, 2)
 texture = ExtResource("2_ts24s")
 hframes = 7
@@ -140,6 +147,7 @@ autoplay = &"twinkle"
 
 [node name="OrbitParticles" type="CPUParticles2D" parent="." unique_id=951218061]
 z_index = -1
+material = SubResource("CanvasItemMaterial_4k2k6")
 amount = 15
 gravity = Vector2(0, 0)
 scale_amount_min = 2.0
@@ -148,6 +156,7 @@ scale_amount_curve = SubResource("Curve_wqgga")
 color_ramp = SubResource("Gradient_ts24s")
 
 [node name="CastParticles" type="CPUParticles2D" parent="." unique_id=965491704]
+material = SubResource("CanvasItemMaterial_4k2k6")
 emitting = false
 amount = 25
 lifetime = 0.25

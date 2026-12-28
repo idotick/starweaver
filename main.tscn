@@ -23,7 +23,11 @@
 [ext_resource type="Texture2D" uid="uid://buwda6pyejc2l" path="res://assets/enemies/enemy2.png" id="12_w48qg"]
 [ext_resource type="AudioStream" uid="uid://sxdtflxnjp1k" path="res://assets/sfx/enemy/wisp.mp3" id="13_yaehf"]
 [ext_resource type="Texture2D" uid="uid://djoxgldgka7nw" path="res://assets/enemies/enemy3.png" id="14_2cqfq"]
+[ext_resource type="Script" uid="uid://fx8u6cvu6l1w" path="res://menus/pause.gd" id="14_jq2sk"]
+[ext_resource type="Script" uid="uid://cngkgui0dolrx" path="res://menus/guide.gd" id="15_4k2k6"]
+[ext_resource type="Script" uid="uid://dbh1l14oxldoi" path="res://menus/defeat.gd" id="16_0rl1p"]
 [ext_resource type="AudioStream" uid="uid://dc373d2g8ehlt" path="res://assets/sfx/enemy/skeleton-transform.mp3" id="17_0odxb"]
+[ext_resource type="Script" uid="uid://bge6ukxshtyy3" path="res://menus/victory.gd" id="17_ok6jj"]
 [ext_resource type="PackedScene" uid="uid://dhmjglh5fo1l" path="res://gameplay/card_selector.tscn" id="18_074og"]
 [ext_resource type="AudioStream" uid="uid://g23wnr6ymrau" path="res://assets/sfx/enemy/skeleton-death.mp3" id="18_lswn8"]
 [ext_resource type="AudioStream" uid="uid://cailtu72uba20" path="res://assets/sfx/enemy/wisp-death.mp3" id="19_ryguw"]
@@ -95,8 +99,8 @@ _data = {
 }
 
 [sub_resource type="Gradient" id="Gradient_kq58d"]
-offsets = PackedFloat32Array(0, 0.5951087, 1)
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1)
+offsets = PackedFloat32Array(0, 0.3125, 0.41576087, 0.5298913, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.10231023, 0, 0, 0, 0.47194716, 0, 0, 0, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_jxb28"]
 gradient = SubResource("Gradient_kq58d")
@@ -251,6 +255,9 @@ size = Vector2(42, 32)
 [node name="World" type="Node2D" parent="." unique_id=1388298730]
 script = ExtResource("1_cegan")
 
+[node name="CanvasModulate" type="CanvasModulate" parent="World" unique_id=228254540]
+color = Color(0, 0, 0, 1)
+
 [node name="Parallax2D" type="Parallax2D" parent="World" unique_id=1952556681]
 modulate = Color(1, 1, 1, 0.6156863)
 z_index = -5
@@ -322,9 +329,6 @@ remote_path = NodePath("../../SpellCaster")
 [node name="RemoteTransform2D3" type="RemoteTransform2D" parent="World/Player" unique_id=1536511173]
 remote_path = NodePath("../../../UI/Tutorial/Positioner/Guide")
 use_global_coordinates = false
-
-[node name="CanvasModulate" type="CanvasModulate" parent="World" unique_id=228254540]
-color = Color(0, 0, 0, 1)
 
 [node name="ScreenFX" type="CanvasLayer" parent="." unique_id=783333300]
 
@@ -456,7 +460,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="UI/Tutorial" unique_id=1852185899]
-visible = false
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -478,7 +481,7 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(0, 10)
 theme_override_font_sizes/font_size = 32
-text = "Copy the constellation to harness its power"
+text = "Position the stars to harness the constellation's power"
 
 [node name="Positioner" type="Control" parent="UI/Tutorial" unique_id=1564920986]
 layout_mode = 1
@@ -498,17 +501,18 @@ offset_transform_position_ratio = Vector2(0.5, 0.5)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/Tutorial/Positioner" unique_id=806055472]
 visible = false
+self_modulate = Color(1, 1, 1, 0.6862745)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_710pl")
 autoplay = "default"
 
 [node name="Guide" type="Node2D" parent="UI/Tutorial/Positioner" unique_id=1206133563 node_paths=PackedStringArray("node_sprite")]
-modulate = Color(1, 1, 1, 0.18039216)
 script = ExtResource("9_seu75")
 node_sprite = NodePath("../AnimatedSprite2D")
 
 [node name="Aries" type="Line2D" parent="UI/Tutorial/Positioner/Guide" unique_id=1079781110]
 visible = false
+self_modulate = Color(1, 1, 1, 0.2509804)
 points = PackedVector2Array(-161, -43, 70, -27, 89, 25)
 width = 5.0
 joint_mode = 2
@@ -517,6 +521,7 @@ end_cap_mode = 2
 
 [node name="Cancer" type="Line2D" parent="UI/Tutorial/Positioner/Guide" unique_id=1903756217]
 visible = false
+self_modulate = Color(1, 1, 1, 0.2509804)
 points = PackedVector2Array(-5, -131, -4, -7, -65, 55, 57, 55)
 width = 5.0
 begin_cap_mode = 2
@@ -524,12 +529,446 @@ end_cap_mode = 2
 
 [node name="Libra" type="Line2D" parent="UI/Tutorial/Positioner/Guide" unique_id=2103443479]
 visible = false
+self_modulate = Color(1, 1, 1, 0.2509804)
 points = PackedVector2Array(-199, -9, -31, -110, 113, -74, 42, 80, -15, 94)
 width = 5.0
 begin_cap_mode = 2
 end_cap_mode = 2
 
 [node name="CardSelector" parent="UI" unique_id=464233884 instance=ExtResource("18_074og")]
+visible = false
+
+[node name="Pause" type="Control" parent="UI" unique_id=1592323253]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_jq2sk")
+
+[node name="Guide" type="Window" parent="UI/Pause" unique_id=1151748059]
+oversampling_override = 1.0
+position = Vector2i(485, 36)
+size = Vector2i(400, 400)
+visible = false
+script = ExtResource("15_4k2k6")
+
+[node name="Control" type="Control" parent="UI/Pause/Guide" unique_id=708596897]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/Pause/Guide/Control" unique_id=1070052290]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 30.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(10, 0)
+text = "Constellation Name:"
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="UI/Pause/Guide/Control" unique_id=1763441673]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -275.0
+offset_bottom = 30.0
+grow_horizontal = 0
+placeholder_text = "Aries"
+virtual_keyboard_enabled = false
+caret_blink = true
+
+[node name="Guide" type="Node2D" parent="UI/Pause/Guide/Control" unique_id=1282060290 node_paths=PackedStringArray("node_sprite")]
+position = Vector2(225, 225)
+scale = Vector2(0.75, 0.75)
+script = ExtResource("9_seu75")
+node_sprite = NodePath("../../../../Tutorial/Positioner/AnimatedSprite2D")
+
+[node name="Aries" type="Line2D" parent="UI/Pause/Guide/Control/Guide" unique_id=393355038]
+visible = false
+self_modulate = Color(1, 1, 1, 0.2509804)
+points = PackedVector2Array(-161, -43, 70, -27, 89, 25)
+width = 5.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Cancer" type="Line2D" parent="UI/Pause/Guide/Control/Guide" unique_id=1919355056]
+visible = false
+self_modulate = Color(1, 1, 1, 0.2509804)
+points = PackedVector2Array(-5, -131, -4, -7, -65, 55, 57, 55)
+width = 5.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Libra" type="Line2D" parent="UI/Pause/Guide/Control/Guide" unique_id=1080502580]
+visible = false
+self_modulate = Color(1, 1, 1, 0.2509804)
+points = PackedVector2Array(-199, -9, -31, -110, 113, -74, 42, 80, -15, 94)
+width = 5.0
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Panel" type="ColorRect" parent="UI/Pause" unique_id=1595825012]
+custom_minimum_size = Vector2(800, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6117647)
+
+[node name="Resume" type="Button" parent="UI/Pause/Panel" unique_id=1316050459]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Resume"
+
+[node name="Guide" type="Button" parent="UI/Pause/Panel" unique_id=1141673604]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Open Constellation Guide"
+
+[node name="MainMenu" type="Button" parent="UI/Pause/Panel" unique_id=310839557]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.6
+anchor_right = 0.5
+anchor_bottom = 0.6
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Quit to Main Menu"
+
+[node name="Defeat" type="Control" parent="UI" unique_id=1053101185]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("16_0rl1p")
+
+[node name="Panel" type="ColorRect" parent="UI/Defeat" unique_id=649186875]
+custom_minimum_size = Vector2(800, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6117647)
+
+[node name="Label" type="Label" parent="UI/Defeat/Panel" unique_id=2001536847]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+offset_left = -119.75
+offset_top = -17.0
+offset_right = 119.75
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 64
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/Defeat/Panel" unique_id=419718857]
+custom_minimum_size = Vector2(354, 71)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -35.5
+offset_right = 177.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 21
+text = "\"Without the overseer of the known universe, the universe has collapsed to the eldritch invasion.\""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Retry" type="Button" parent="UI/Defeat/Panel" unique_id=1428963887]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.6
+anchor_right = 0.35
+anchor_bottom = 0.6
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Retry"
+
+[node name="MainMenu" type="Button" parent="UI/Defeat/Panel" unique_id=414194864]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65
+anchor_top = 0.6
+anchor_right = 0.65
+anchor_bottom = 0.6
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Quit to Main Menu"
+
+[node name="Victory" type="Control" parent="UI" unique_id=1337307417]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_ok6jj")
+
+[node name="Panel" type="ColorRect" parent="UI/Victory" unique_id=1396626098]
+custom_minimum_size = Vector2(800, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6117647)
+
+[node name="Label" type="Label" parent="UI/Victory/Panel" unique_id=954570164]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+offset_left = -119.75
+offset_top = -17.0
+offset_right = 119.75
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 64
+text = "YOU WON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/Victory/Panel" unique_id=998228259]
+custom_minimum_size = Vector2(354, 71)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -35.5
+offset_right = 177.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 21
+text = "Ad Astera Per Aspera, Overseer."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Continue" type="Button" parent="UI/Victory/Panel" unique_id=967420014]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.6
+anchor_right = 0.35
+anchor_bottom = 0.6
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Continue"
+
+[node name="MainMenu" type="Button" parent="UI/Victory/Panel" unique_id=1025178922]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65
+anchor_top = 0.6
+anchor_right = 0.65
+anchor_bottom = 0.6
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Quit to Main Menu"
+
+[node name="Kudos" type="Control" parent="UI" unique_id=60230858]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("16_0rl1p")
+
+[node name="Panel" type="ColorRect" parent="UI/Kudos" unique_id=1263205413]
+custom_minimum_size = Vector2(800, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6117647)
+
+[node name="Label" type="Label" parent="UI/Kudos/Panel" unique_id=1352990213]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+offset_left = -119.75
+offset_top = -17.0
+offset_right = 119.75
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 64
+text = "YOU PERSISTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="UI/Kudos/Panel" unique_id=1230466040]
+custom_minimum_size = Vector2(354, 71)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -35.5
+offset_right = 177.0
+offset_bottom = 35.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 21
+text = "\"We are stardust brought to life, then empowered by the universe to figure itself out.\""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Retry" type="Button" parent="UI/Kudos/Panel" unique_id=1247328968]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.6
+anchor_right = 0.35
+anchor_bottom = 0.6
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Retry"
+
+[node name="MainMenu" type="Button" parent="UI/Kudos/Panel" unique_id=1560248292]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.65
+anchor_top = 0.6
+anchor_right = 0.65
+anchor_bottom = 0.6
+offset_left = -125.0
+offset_top = -25.0
+offset_right = 125.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 25
+text = "Quit to Main Menu"
 
 [node name="Handlers" type="Node2D" parent="." unique_id=531844331]
 
@@ -538,6 +977,7 @@ script = ExtResource("7_272bh")
 
 [node name="AbilityTimer" type="Timer" parent="Handlers/GameTimer" unique_id=1037411133]
 process_callback = 0
+wait_time = 120.0
 one_shot = true
 
 [node name="StarHandler" type="Node2D" parent="Handlers" unique_id=1829525717]
@@ -721,7 +1161,7 @@ show_percentage = false
 visible = false
 collision_shape = SubResource("RectangleShape2D_htxhm")
 max_hp = 10
-damage = 6
+speed = 100.0
 spawnable = false
 death_sound = NodePath("../SkelHeadDeathSFX")
 
@@ -765,7 +1205,7 @@ collision_shape = SubResource("RectangleShape2D_2cqfq")
 max_hp = 5
 speed = 150.0
 start_spawn = 300.0
-end_spawn = 600.0
+end_spawn = 9999999999.0
 death_sound = NodePath("../EyeDeathSFX")
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Handlers/MobSpawner/Eyeball" unique_id=1887845644]
@@ -819,12 +1259,27 @@ script = ExtResource("31_seu75")
 [connection signal="spell_cast" from="World/SpellCaster" to="Handlers/GameTimer" method="_on_spell_caster_spell_cast"]
 [connection signal="spell_complete" from="World/SpellCaster" to="World/Player" method="_on_spell_caster_spell_complete"]
 [connection signal="hp_changed" from="World/Player" to="Handlers/HPHandler" method="_on_player_hp_changed"]
+[connection signal="killed" from="World/Player" to="Handlers/GameTimer" method="_on_player_killed"]
 [connection signal="last_card" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_last_card"]
 [connection signal="spell_granted" from="UI/CardSelector" to="Handlers/GameTimer" method="_on_card_selector_spell_granted"]
 [connection signal="spell_granted" from="UI/CardSelector" to="Handlers/SkillHandler" method="_on_card_selector_spell_granted"]
+[connection signal="resume" from="UI/Pause" to="Handlers/GameTimer" method="_on_pause_resume"]
+[connection signal="close_requested" from="UI/Pause/Guide" to="UI/Pause/Guide" method="hide"]
+[connection signal="text_submitted" from="UI/Pause/Guide/Control/LineEdit" to="UI/Pause/Guide" method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="UI/Pause/Panel/Resume" to="UI/Pause" method="_on_resume_pressed"]
+[connection signal="pressed" from="UI/Pause/Panel/Guide" to="UI/Pause" method="_on_guide_pressed"]
+[connection signal="pressed" from="UI/Pause/Panel/MainMenu" to="UI/Pause" method="_on_main_menu_pressed"]
+[connection signal="pressed" from="UI/Defeat/Panel/Retry" to="UI/Defeat" method="_on_retry_pressed"]
+[connection signal="pressed" from="UI/Defeat/Panel/MainMenu" to="UI/Defeat" method="_on_main_menu_pressed"]
+[connection signal="recycle" from="UI/Victory" to="Handlers/GameTimer" method="_on_victory_recycle"]
+[connection signal="pressed" from="UI/Victory/Panel/Continue" to="UI/Victory" method="_on_continue_pressed"]
+[connection signal="pressed" from="UI/Victory/Panel/MainMenu" to="UI/Victory" method="_on_main_menu_pressed"]
+[connection signal="pressed" from="UI/Kudos/Panel/Retry" to="UI/Kudos" method="_on_retry_pressed"]
+[connection signal="pressed" from="UI/Kudos/Panel/MainMenu" to="UI/Kudos" method="_on_main_menu_pressed"]
 [connection signal="ability_select" from="Handlers/GameTimer" to="UI/CardSelector" method="_on_game_timer_ability_select"]
 [connection signal="activate_player" from="Handlers/GameTimer" to="World" method="_on_game_timer_activate_player"]
 [connection signal="activate_player" from="Handlers/GameTimer" to="Handlers/StarHandler" method="_on_game_timer_activate_player"]
+[connection signal="timer_running" from="Handlers/GameTimer" to="World" method="_set_state"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="World/Player" method="_on_game_timer_running"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/StarHandler" method="_on_game_timer_running"]
 [connection signal="timer_running" from="Handlers/GameTimer" to="Handlers/AsteroidSpawner" method="_on_game_timer_running"]

@@ -65,8 +65,8 @@ _data = {
 size = Vector2(320, 320)
 
 [sub_resource type="Gradient" id="Gradient_ekmt5"]
-offsets = PackedFloat32Array(0, 0.28857142, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.87142855, 0.87142855, 0.87142855, 0.87142855, 0, 0, 0, 0)
+offsets = PackedFloat32Array(0, 0.28857142, 0.7057143)
+colors = PackedColorArray(1, 1, 1, 1, 0.87142855, 0.87142855, 0.87142855, 0.87142855, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_k2rp5"]
 gradient = SubResource("Gradient_ekmt5")
@@ -140,6 +140,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Libra" unique_id=1269443993]
+visible = false
 shape = SubResource("RectangleShape2D_jxb28")
 
 [node name="Sprite2D" type="Sprite2D" parent="Libra" unique_id=753273787]

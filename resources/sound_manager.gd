@@ -13,7 +13,8 @@ signal silenced
 @onready var hp_low := $HPLow
 
 @onready var title_music := $TitleMusic
-@onready var game_music := $GameMusic
+@onready var game_music1 := $GameMusic1
+@onready var game_music2 := $GameMusic2
 
 @onready var music_delay: Timer = $MusicDelay
 @onready var RNG := RandomNumberGenerator.new()
@@ -21,11 +22,9 @@ signal silenced
 var is_playing : Array[AudioStreamPlayer] = []
 var to_replay : AudioStreamPlayer
 
-
 func verify_playing(key: String):
 	var sound : AudioStreamPlayer = get(key)
 	return sound in is_playing
-
 
 func play(key: String) -> void:
 	var sound : AudioStreamPlayer = get(key)
@@ -72,7 +71,6 @@ func fade_out(key: String, duration: float) -> void:
 	
 	silenced.emit()
 
-
 func change_volume(key: String, lin: float, duration: float) -> void:
 	if is_playing.size() <= 0:
 		return
@@ -86,11 +84,9 @@ func change_volume(key: String, lin: float, duration: float) -> void:
 	
 	tween.tween_property(sound, "volume_db", linear_to_db(lin), duration)
 
-
 func stop_all() -> void:
 	for sound in is_playing:
 		sound.stop()
-
 
 func override(key: String):
 	if is_playing.size() <= 0:
@@ -108,7 +104,6 @@ func override(key: String):
 			continue
 		child.stop()
 
-
 func on_sfx_finished() -> void:
 	for sound in is_playing:
 		if !sound.name.ends_with("Music") and not sound.playing:
@@ -118,7 +113,7 @@ func on_music_finished() -> void:
 	RNG.randomize()
 	
 	for sound in is_playing:
-		if sound.name.ends_with("Music") and not sound.playing:
+		if sound.name.contains("Music") and not sound.playing:
 			to_replay = sound
 	
 	music_delay.wait_time = RNG.randi_range(3, 10)

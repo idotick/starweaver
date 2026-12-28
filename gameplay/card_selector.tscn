@@ -11,6 +11,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_s5mn5")
 
+[node name="Panel" type="ColorRect" parent="." unique_id=1865846410]
+custom_minimum_size = Vector2(800, 400)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=715912544]
 layout_mode = 1
 anchors_preset = 15

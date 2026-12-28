@@ -20,12 +20,7 @@ func _ready() -> void:
 			child.hide()
 	
 	for spell in Globals.SPELL_ORGANIZATION:
-		print(spell)
 		_on_cooldown.append(false)
-
-func _physics_process(delta: float) -> void:
-	#print(_on_cooldown)
-	pass
 
 func _on_spell_weaver_casted_spell(spells: Array[Line2D]) -> void:
 	var true_casts : Array[String]

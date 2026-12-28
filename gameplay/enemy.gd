@@ -25,6 +25,12 @@ var reference := true
 	get():
 		return health
 
+func on_game_time_state_change(running: bool):
+	set_deferred('sleeping', !running)
+	set_deferred('freeze', !running)
+	
+	set_collision_state(!running)
+
 func set_collision_state(state: bool):
 	$CollisionShape2D.set_deferred('disabled', state)
 	$Hurtbox/CollisionShape2D.set_deferred('disabled', state)
