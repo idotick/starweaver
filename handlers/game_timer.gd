@@ -25,7 +25,7 @@ signal timer_running(state: bool)
 @onready var runtime : float
 @onready var elapsed : float
 
-@onready var on_endless := true
+@onready var on_endless := false
 @onready var listening_for_spell := true
 @onready var spell : String
 
@@ -35,7 +35,7 @@ func _ready() -> void:
 	tutorial_start.emit()
 
 func _physics_process(delta: float) -> void:
-	if runtime >= 600:
+	if runtime >= 600 and elapsed == runtime:
 		time_running = false
 		win.show()
 	
@@ -103,6 +103,7 @@ func _on_player_killed() -> void:
 		kudos.show()
 	else:
 		SoundManager.stop_all()
+		Globals.unlocked_skills.clear()
 		death.show()
 
 func _on_victory_recycle() -> void:
